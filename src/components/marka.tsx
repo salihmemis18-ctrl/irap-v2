@@ -1,16 +1,16 @@
-/** İRAP kurumsal yazı logosu: AFAD (bayraklı) + turuncu İRAP. Koyu zeminde AFAD beyaz yazılır. */
+/* eslint-disable @next/next/no-img-element */
+/** Kurumsal logo: orijinal AFAD ve İRAP logoları (vektör). Koyu zeminde AFAD beyaz yazılır. */
 export function Marka({ koyu = false, buyuk = false, altYazi }: { koyu?: boolean; buyuk?: boolean; altYazi?: string }) {
-  return <span className={'marka' + (koyu ? ' koyu' : '') + (buyuk ? ' buyuk' : '')} aria-label="AFAD İRAP">
-    <span className="m-afad">AFAD<svg className="m-bayrak" viewBox="0 0 30 30" aria-hidden><circle cx="15" cy="15" r="15" fill="#E30A17" /><circle cx="12.2" cy="15" r="7" fill="#fff" /><circle cx="14" cy="15" r="5.6" fill="#E30A17" /><path fill="#fff" d="m19.6 15 3.9-1.3-2.4 3.3V12.9l2.4 3.3z" /></svg></span>
-    <span className="m-irap">İRAP</span>
+  const h = buyuk ? 38 : 28;
+  return <span className={'marka' + (koyu ? ' koyu' : '')}>
+    <img src={koyu ? '/marka/afad-beyaz.svg' : '/marka/afad.svg'} alt="AFAD" height={h} style={{ height: h, width: 'auto' }} />
+    <i className="m-cizgi" style={{ height: h * 0.9 }} />
+    <img src="/marka/irap-yalin.svg" alt="İRAP" height={h} style={{ height: h, width: 'auto' }} />
     {altYazi && <span className="m-alt">{altYazi}</span>}
   </span>;
 }
 
-/** Büyük turuncu İRAP + alt yazı (giriş ve tanıtım için). */
-export function IrapAmblem({ altYazi = 'İl Afet Risk Azaltma Planı', koyu = false }: { altYazi?: string; koyu?: boolean }) {
-  return <span className={'amblem' + (koyu ? ' koyu' : '')}>
-    <span className="m-irap">İRAP</span>
-    <span className="a-alt">{altYazi}</span>
-  </span>;
+/** Büyük İRAP logosu, alt yazısıyla birlikte. */
+export function IrapAmblem({ koyu = false, yukseklik = 96 }: { koyu?: boolean; yukseklik?: number }) {
+  return <img src={koyu ? '/marka/irap-beyaz.svg' : '/marka/irap.svg'} alt="İRAP · İl Afet Risk Azaltma Planı" height={yukseklik} style={{ height: yukseklik, width: 'auto' }} />;
 }

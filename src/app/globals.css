@@ -139,17 +139,10 @@ button, input, select, textarea { font: inherit; color: var(--metin); }
 
 .yukleniyor { padding: 60px; text-align: center; color: var(--ikincil); }
 
-/* Kurumsal yazı logosu */
-.marka { display: inline-flex; align-items: flex-end; gap: 9px; white-space: nowrap; line-height: 1; font-weight: 900; letter-spacing: -.01em; }
-.marka .m-afad { position: relative; color: #1B2C6B; font-size: 24px; font-style: italic; }
-.marka.koyu .m-afad { color: #fff; }
-.m-bayrak { position: absolute; width: .42em; height: .42em; right: .02em; top: -.38em; }
-.m-irap { color: #F5821F; font-size: 24px; font-weight: 900; position: relative; display: inline-flex; letter-spacing: .01em; }
-.marka .m-irap { padding-bottom: 1px; border-bottom: 2px solid currentColor; }
-.marka.buyuk .m-afad, .marka.buyuk .m-irap { font-size: 34px; }
-.m-alt { align-self: center; margin-left: 10px; padding-left: 12px; border-left: 1px solid rgba(255,255,255,.25); font-size: 11px; font-weight: 500; letter-spacing: .02em; color: #9FB3D1; line-height: 1.35; white-space: pre-line; }
-.marka:not(.koyu) .m-alt { border-color: var(--cizgi); color: var(--ikincil); }
-.amblem { display: inline-flex; flex-direction: column; align-items: center; gap: 6px; white-space: nowrap; }
-.amblem .m-irap { font-size: 64px; line-height: 1.05; }
-.amblem .a-alt { font-size: 15px; font-weight: 700; color: #3A4556; letter-spacing: .01em; }
-.amblem.koyu .a-alt { color: #C9D6EA; }
+/* Kurumsal logo */
+.marka { display: inline-flex; align-items: center; gap: 12px; white-space: nowrap; }
+.marka img { display: block; }
+.m-cizgi { width: 1px; background: var(--cizgi); }
+.marka.koyu .m-cizgi { background: rgba(255,255,255,.22); }
+.m-alt { padding-left: 12px; border-left: 1px solid var(--cizgi); font-size: 11px; font-weight: 500; letter-spacing: .02em; color: var(--ikincil); line-height: 1.35; white-space: pre-line; }
+.marka.koyu .m-alt { border-color: rgba(255,255,255,.22); color: #9FB3D1; }

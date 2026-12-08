@@ -7,7 +7,7 @@ export default function manifest(): MetadataRoute.Manifest {
     description: 'İstanbul İl Afet Risk Azaltma Planı (2027–2031) izleme paneli.',
     lang: 'tr',
     dir: 'ltr',
-    start_url: '/',
+    start_url: '/giris',
     scope: '/',
     display: 'standalone',
     background_color: '#0A2A55',

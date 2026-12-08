@@ -1,17 +1,14 @@
 'use client';
-import { useEffect, useState, useSyncExternalStore } from 'react';
+import { useEffect, useState } from 'react';
+import Link from 'next/link';
 import { useRouter } from 'next/navigation';
 import { sendPasswordResetEmail, signInWithEmailAndPassword } from 'firebase/auth';
 import { auth } from '@/lib/firebase';
 import { useOturum } from '@/lib/oturum';
 import { gecmiseYaz } from '@/lib/veri';
 import { YukleDugmesi } from '@/components/pwa';
-import { Tanitim } from '@/components/tanitim';
 import { IrapAmblem, Marka } from '@/components/marka';
 
-const TK = 'irap-tanitim-1';
-const bos = () => () => {};
-const izlendiMi = () => { try { return localStorage.getItem(TK) === '1'; } catch { return true; } };
 
 const UYARI = [
   <>Bu panel, AFAD Başkanlığının resmi İRAP sisteminin <b>yerine geçmez</b>; İstanbul İl AFAD Müdürlüğünün izleme ve analiz aracıdır.</>,
@@ -27,10 +24,6 @@ const HATA: Record<string, string> = {
 };
 
 export default function Giris() {
-  const izlendi = useSyncExternalStore(bos, izlendiMi, () => true);
-  const [tanitimAc, setTanitimAc] = useState<boolean | null>(null);
-  const tanitim = tanitimAc ?? !izlendi;
-  const tanitimBitti = () => { try { localStorage.setItem(TK, '1'); } catch { /* gizli sekme */ } setTanitimAc(false); };
   const [okundu, setOkundu] = useState(false);
   const [onay, setOnay] = useState(false);
   const [eposta, setE] = useState('');
@@ -57,7 +50,7 @@ export default function Giris() {
   return (
     <main style={{ minHeight: '100vh', display: 'grid', gridTemplateColumns: 'minmax(0,1.1fr) minmax(380px,1fr)', background: '#fff' }}>
       <section style={{ background: 'var(--lacivert)', color: '#fff', position: 'relative', overflow: 'hidden', padding: '48px 56px', display: 'flex', flexDirection: 'column' }}>
-        <div><Marka koyu buyuk altYazi={"İstanbul Valiliği\nİl Afet ve Acil Durum Müdürlüğü"} /></div>
+        <Link href="/" aria-label="Ana sayfa"><Marka koyu buyuk altYazi={"İstanbul Valiliği\nİl Afet ve Acil Durum Müdürlüğü"} /></Link>
         <div style={{ marginTop: '14vh', maxWidth: 560 }}>
           <div style={{ fontSize: 13, fontWeight: 700, letterSpacing: '.14em', color: '#E8A262' }}>İL AFET RİSK AZALTMA PLANI · 2027–2031</div>
           <h1 style={{ fontSize: 44, lineHeight: 1.1, margin: '14px 0 0', fontWeight: 800 }}>Risk Yönetim Paneli</h1>
@@ -68,7 +61,7 @@ export default function Giris() {
       </section>
       <section style={{ display: 'flex', alignItems: 'center', justifyContent: 'center', padding: 40 }}>
         <form onSubmit={gir} style={{ width: 'min(400px, 100%)', display: 'flex', flexDirection: 'column', gap: 14 }}>
-          <div style={{ textAlign: 'center', marginBottom: 10 }}><IrapAmblem /></div>
+          <div style={{ display: 'flex', justifyContent: 'center', marginBottom: 14 }}><IrapAmblem yukseklik={104} /></div>
           <div><h2 style={{ margin: 0, fontSize: 22 }}>Giriş</h2><p className="ikincil" style={{ margin: '6px 0 0' }}>Kurumsal e-posta adresinizle giriş yapın.</p></div>
           <div className="alan"><label htmlFor="e">E-posta</label><input id="e" className="girdi" type="email" autoComplete="username" value={eposta} onChange={x => setE(x.target.value)} required /></div>
           <div className="alan"><label htmlFor="s">Şifre</label>
@@ -78,12 +71,11 @@ export default function Giris() {
           {mesaj && <div className={'not ' + (mesaj.h ? 'kirmizi' : 'yesil')}>{mesaj.t}</div>}
           <button className="btn ana" disabled={mesgul || !okundu} style={{ minHeight: 42 }}>{mesgul ? 'Giriş yapılıyor…' : 'Giriş yap'}</button>
           <p className="kucuk ikincil" style={{ margin: 0, lineHeight: 1.5 }}>Hesaplar yöneticiler tarafından açılır. Hesabınız yoksa kurum yöneticinize ya da İl AFAD’a başvurun.</p>
-          <div className="satir" style={{ justifyContent: 'space-between' }}><YukleDugmesi /><button type="button" onClick={() => setTanitimAc(true)} style={{ border: 0, background: 'none', color: 'var(--mavi)', cursor: 'pointer', fontSize: 13 }}>Tanıtımı izle</button></div>
+          <div className="satir" style={{ justifyContent: 'space-between' }}><YukleDugmesi /><Link href="/" style={{ color: 'var(--mavi)', fontSize: 13 }}>← Ana sayfa</Link></div>
         </form>
       </section>
 
-      {tanitim && <Tanitim onBitti={tanitimBitti} />}
-      {!tanitim && !okundu && (
+      {!okundu && (
         <div className="ortu"><div className="pencere" role="dialog" aria-modal="true" aria-labelledby="uy-b">
           <div className="p-bas" id="uy-b">Önemli bilgilendirme</div>
           <div style={{ padding: '16px 22px', overflow: 'auto' }}>
