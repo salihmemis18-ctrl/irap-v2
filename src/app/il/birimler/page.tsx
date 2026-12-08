@@ -7,6 +7,9 @@ import { useIlVeri } from '@/lib/il-veri';
 import { birimGenelOrani, yuzdeYaz } from '@/lib/motor';
 import type { BirimTur } from '@/lib/tipler';
 import { useKullanicilar } from '@/lib/veri';
+import { useOturum } from '@/lib/oturum';
+import { KurumKaldir, KurumPenceresi, ResmiListeyeGec, resmiListeFarki } from '@/components/kurum-yonetimi';
+import type { Birim } from '@/lib/tipler';
 
 export default function Birimler() {
   const { birimler, eylemler, donemler, aktifDonem, sonDonem } = useTanimlar();
@@ -14,6 +17,9 @@ export default function Birimler() {
   const kul = useKullanicilar([]);
   const [tur, setTur] = useState<BirimTur>('ilce');
   const [q, setQ] = useState(''); const [f, setF] = useState('');
+  const [pen, setPen] = useState<null | { t: 'ekle' } | { t: 'duzenle'; b: Birim } | { t: 'kaldir'; b: Birim } | { t: 'resmi' }>(null);
+  const { profil } = useOturum();
+  const yazar = profil?.rol === 'il_yonetici' || profil?.rol === 'il_yetkili';
   const d = aktifDonem ?? sonDonem;
   const satirlar = useMemo(() => birimler.filter(b => b.tur === tur).map(b => {
     const k = kul.veri.filter(x => x.birimId === b.id && x.aktif);
@@ -25,9 +31,12 @@ export default function Birimler() {
   const gor = satirlar.filter(s => (!q || s.b.kisaAd.toLocaleLowerCase('tr').includes(q.toLocaleLowerCase('tr'))) && (!f || (f === 'yoneticisiz' && !s.yonetici) || (f === 'girmedi' && s.eylem > 0 && s.gonderilen === 0)));
   if (yukleniyor || kul.yukleniyor) return <Yukleniyor />;
   const tum = birimler.filter(b => b.tur === tur).length;
+  const fark = resmiListeFarki(birimler, atamalar, kul.veri);
+  const farkVar = fark.eklenecek.length + fark.guncellenecek.length + fark.silinecek.length > 0;
   return <>
-    <AltBar baslik="Paydaşlar" alt={d?.ad} sekmeler={undefined} sag={<div className="seg"><button className={tur === 'ilce' ? 'sec' : ''} onClick={() => setTur('ilce')}>İlçe belediyeleri</button><button className={tur === 'kurum' ? 'sec' : ''} onClick={() => setTur('kurum')}>Kurumlar</button></div>} />
+    <AltBar baslik="Paydaşlar" alt={d?.ad} sekmeler={undefined} sag={<>{yazar && tur === 'kurum' && <button className="btn ana" onClick={() => setPen({ t: 'ekle' })}>+ Kurum ekle</button>}<div className="seg"><button className={tur === 'ilce' ? 'sec' : ''} onClick={() => setTur('ilce')}>İlçe belediyeleri</button><button className={tur === 'kurum' ? 'sec' : ''} onClick={() => setTur('kurum')}>Kurumlar</button></div></>} />
     <div className="sayfa">
+      {tur === 'kurum' && profil?.rol === 'il_yonetici' && farkVar && <div className="not mavi satir" style={{ justifyContent: 'space-between' }}><span>Kurum listesi İl AFAD’ın resmi 47 kurumluk listesinden farklı: {fark.eklenecek.length} eksik, {fark.silinecek.length + fark.kalacak.length} fazla kurum var.</span><button className="btn ana kucuk" onClick={() => setPen({ t: 'resmi' })}>Resmi listeye geç</button></div>}
       <section className="izgara k4">
         <div className="kart kpi"><div className="et">{tur === 'ilce' ? 'İlçe belediyesi' : 'Kurum'}</div><div className="sy">{tum}</div></div>
         <div className="kart kpi"><div className="et">Yöneticisi olmayan</div><div className="sy" style={{ color: satirlar.some(s => !s.yonetici) ? 'var(--kirmizi)' : undefined }}>{satirlar.filter(s => !s.yonetici).length}</div><div className="al">Önce yönetici tanımlayın</div></div>
@@ -46,10 +55,14 @@ export default function Birimler() {
             <td>{s.eylem}</td>
             <td className="kucuk">{s.eylem ? <>{s.gonderilen} gönderildi · <b>{s.onayli} onaylı</b></> : '—'}</td>
             <td>{s.oran !== null ? <div className="satir" style={{ flexWrap: 'nowrap' }}><div style={{ flex: 1 }}><Cubuk oran={s.oran} /></div><b className="kucuk" style={{ width: 38, textAlign: 'right' }}>{yuzdeYaz(s.oran)}</b></div> : <span className="kucuk ikincil">—</span>}</td>
-            <td style={{ textAlign: 'right' }}><Link className="btn cizgi kucuk" href={`/il/birimler/${s.b.id}`}>Aç</Link></td>
+            <td style={{ textAlign: 'right', whiteSpace: 'nowrap' }}>{yazar && s.b.tur === 'kurum' && <><button className="btn kucuk" onClick={() => setPen({ t: 'duzenle', b: s.b })}>Düzenle</button>{' '}<button className="btn sil kucuk" onClick={() => setPen({ t: 'kaldir', b: s.b })}>Kaldır</button>{' '}</>}<Link className="btn cizgi kucuk" href={`/il/birimler/${s.b.id}`}>Aç</Link></td>
           </tr>)}{!gor.length && <tr><td colSpan={6} className="bos">Bu ölçütlere uyan kayıt yok.</td></tr>}</tbody>
         </table></div>
       </section>
     </div>
+    {pen?.t === 'ekle' && <KurumPenceresi kurum={null} onKapat={() => setPen(null)} />}
+    {pen?.t === 'duzenle' && <KurumPenceresi kurum={pen.b} onKapat={() => setPen(null)} />}
+    {pen?.t === 'kaldir' && <KurumKaldir kurum={pen.b} atamaSayisi={atamalar.filter(a => a.birimId === pen.b.id).length} kullaniciSayisi={kul.veri.filter(k => k.birimId === pen.b.id).length} onKapat={() => setPen(null)} />}
+    {pen?.t === 'resmi' && <ResmiListeyeGec fark={fark} onKapat={() => setPen(null)} />}
   </>;
 }

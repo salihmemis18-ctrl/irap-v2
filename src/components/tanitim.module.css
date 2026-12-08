@@ -1,0 +1,64 @@
+.ortu { position: fixed; inset: 0; z-index: 100; color: #fff; overflow: hidden;
+  background: radial-gradient(1200px 700px at 78% 40%, #123d78 0%, #0A2A55 45%, #061a37 100%);
+  display: flex; flex-direction: column; padding: 22px 56px 28px; animation: gir .6s ease both; }
+@keyframes gir { from { opacity: 0 } }
+.cubuklar { display: flex; gap: 6px; }
+.cubuklar button { flex: 1; height: 14px; padding: 5px 0; background: none; border: 0; cursor: pointer; }
+.cubuklar i { display: block; height: 3px; border-radius: 2px; background: rgba(255,255,255,.22); position: relative; overflow: hidden; }
+.cubuklar i::after { content: ''; position: absolute; inset: 0; background: #fff; transform-origin: left; transform: scaleX(0); }
+.cubuklar i.dolu::after { transform: scaleX(1); }
+.cubuklar i.akar::after { animation: dol linear forwards; animation-duration: inherit; }
+@keyframes dol { to { transform: scaleX(1) } }
+.ust { display: flex; justify-content: space-between; align-items: center; margin-top: 16px; }
+.logo { display: flex; align-items: center; gap: 12px; font-size: 13px; color: #C9D6EA; white-space: nowrap; }
+.logo b { background: #fff; color: #0A2A55; padding: 5px 9px; border-radius: 6px; font-weight: 800; letter-spacing: .04em; }
+.gec { background: rgba(255,255,255,.08); color: #fff; border: 1px solid rgba(255,255,255,.22); border-radius: 999px; padding: 8px 16px; font: inherit; font-size: 13px; cursor: pointer; white-space: nowrap; }
+.gec:hover { background: rgba(255,255,255,.16); }
+.sahne { flex: 1; display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.05fr); align-items: center; gap: 56px; }
+.metin { max-width: 560px; }
+.metin > * { animation: yuksel .8s cubic-bezier(.2,.7,.2,1) both; }
+.metin > :nth-child(2) { animation-delay: .08s } .metin > :nth-child(3) { animation-delay: .18s } .metin > :nth-child(4) { animation-delay: .3s }
+@keyframes yuksel { from { opacity: 0; transform: translateY(18px) } }
+.ustYazi { font-size: 13px; font-weight: 700; letter-spacing: .14em; color: #E8A262; text-transform: uppercase; white-space: nowrap; }
+.metin h1 { font-size: clamp(32px, 4vw, 54px); line-height: 1.08; margin: 16px 0 0; font-weight: 800; letter-spacing: -.01em; }
+.metin p { font-size: 17px; line-height: 1.6; color: #C9D6EA; margin: 20px 0 0; max-width: 470px; }
+.basla { margin-top: 30px; background: #fff; color: #0A2A55; border: 0; border-radius: 10px; padding: 14px 22px; font: inherit; font-weight: 700; font-size: 15px; cursor: pointer; box-shadow: 0 10px 30px rgba(0,0,0,.25); }
+.basla:hover { transform: translateY(-1px); }
+.gorsel { display: flex; justify-content: center; animation: gir .9s .15s ease both; }
+.harita { width: 100%; max-width: 640px; overflow: visible; }
+.harita path { fill: rgba(255,255,255,.06); stroke: rgba(157,184,218,.85); stroke-width: .9; stroke-dasharray: 1600; stroke-dashoffset: 1600; animation: ciz 2.6s ease forwards, dolgu 1.2s 1.8s ease forwards; }
+@keyframes ciz { to { stroke-dashoffset: 0 } }
+@keyframes dolgu { to { fill: rgba(232,162,98,.16) } }
+.kart { width: min(440px, 100%); background: rgba(255,255,255,.96); color: #0F1B2D; border-radius: 16px; padding: 24px; box-shadow: 0 30px 80px rgba(0,0,0,.35); display: flex; flex-direction: column; gap: 12px; }
+.kod { font-weight: 800; color: #0B5CAD; font-size: 14px; display: flex; gap: 10px; align-items: center; }
+.kod span { background: #EAF2FB; border-radius: 999px; padding: 3px 10px; font-size: 12px; font-weight: 600; }
+.kartBas { font-size: 18px; font-weight: 700; }
+.cipler { display: flex; flex-wrap: wrap; gap: 8px; }
+.cipler span { border: 1px solid #D8DEE7; border-radius: 999px; padding: 6px 12px; font-size: 13px; white-space: nowrap; animation: pat .5s cubic-bezier(.2,.9,.3,1.3) both; }
+@keyframes pat { from { opacity: 0; transform: scale(.7) } }
+.formSatir { display: flex; justify-content: space-between; border: 1px solid #E6EAF0; border-radius: 10px; padding: 11px 14px; font-size: 14px; }
+.formSatir span { color: #5B6B80; }
+.yaz, .yaz2 { clip-path: inset(0 100% 0 0); animation: yazi .9s steps(14) .4s forwards; }
+.yaz2 { animation-delay: 1.4s; }
+@keyframes yazi { to { clip-path: inset(0 0 0 0) } }
+.tik { color: #1E7B4F; background: #E9F5EF; border-radius: 10px; padding: 10px 14px; font-weight: 600; font-size: 14px; animation: yuksel .5s 2.6s both; }
+.bar { display: grid; grid-template-columns: 76px 1fr 46px; align-items: center; gap: 12px; font-size: 14px; position: relative; padding-bottom: 6px; }
+.bar > div { height: 10px; background: #E6EAF0; border-radius: 6px; overflow: hidden; }
+.bar i { display: block; height: 100%; background: linear-gradient(90deg, #0B5CAD, #3E86D1); border-radius: 6px; transform-origin: left; animation: buyu 1s cubic-bezier(.2,.7,.2,1) both; }
+@keyframes buyu { from { transform: scaleX(0) } }
+.bar b { text-align: right; }
+.bar em { grid-column: 2 / 4; font-style: normal; font-size: 12px; color: #8F5400; background: #FFF8EC; border-radius: 6px; padding: 2px 8px; justify-self: start; animation: yuksel .5s 1.6s both; }
+.akis { display: flex; flex-direction: column; gap: 14px; width: min(380px, 100%); }
+.akis span { background: rgba(255,255,255,.08); border: 1px solid rgba(255,255,255,.2); border-radius: 12px; padding: 16px 20px; font-weight: 600; position: relative; animation: yuksel .6s both; }
+.akis span:last-child { background: #fff; color: #1E7B4F; }
+.akis span:not(:last-child)::after { content: '↓'; position: absolute; left: 50%; bottom: -16px; color: #9DB8DA; font-size: 13px; }
+.alt { display: flex; justify-content: flex-end; gap: 10px; }
+.alt button { width: 44px; height: 44px; border-radius: 50%; background: rgba(255,255,255,.08); border: 1px solid rgba(255,255,255,.22); color: #fff; font-size: 18px; cursor: pointer; }
+.alt button:disabled { opacity: .3; cursor: default; }
+@media (max-width: 860px) {
+  .ortu { padding: 18px 22px 22px; }
+  .sahne { grid-template-columns: 1fr; gap: 28px; align-content: center; }
+  .gorsel { order: -1; } .harita { max-width: 380px; } .logo span { display: none; }
+  .metin p { font-size: 15px; }
+}
+@media (prefers-reduced-motion: reduce) { .ortu *, .ortu { animation-duration: 1ms !important; animation-delay: 0ms !important; } }

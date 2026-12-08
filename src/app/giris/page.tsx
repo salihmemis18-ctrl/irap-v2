@@ -1,11 +1,16 @@
 'use client';
-import { useEffect, useState } from 'react';
+import { useEffect, useState, useSyncExternalStore } from 'react';
 import { useRouter } from 'next/navigation';
 import { sendPasswordResetEmail, signInWithEmailAndPassword } from 'firebase/auth';
 import { auth } from '@/lib/firebase';
 import { useOturum } from '@/lib/oturum';
 import { gecmiseYaz } from '@/lib/veri';
 import { YukleDugmesi } from '@/components/pwa';
+import { Tanitim } from '@/components/tanitim';
+
+const TK = 'irap-tanitim-1';
+const bos = () => () => {};
+const izlendiMi = () => { try { return localStorage.getItem(TK) === '1'; } catch { return true; } };
 
 const UYARI = [
   <>Bu panel, AFAD Başkanlığının resmi İRAP sisteminin <b>yerine geçmez</b>; İstanbul İl AFAD Müdürlüğünün izleme ve analiz aracıdır.</>,
@@ -21,6 +26,10 @@ const HATA: Record<string, string> = {
 };
 
 export default function Giris() {
+  const izlendi = useSyncExternalStore(bos, izlendiMi, () => true);
+  const [tanitimAc, setTanitimAc] = useState<boolean | null>(null);
+  const tanitim = tanitimAc ?? !izlendi;
+  const tanitimBitti = () => { try { localStorage.setItem(TK, '1'); } catch { /* gizli sekme */ } setTanitimAc(false); };
   const [okundu, setOkundu] = useState(false);
   const [onay, setOnay] = useState(false);
   const [eposta, setE] = useState('');
@@ -67,11 +76,12 @@ export default function Giris() {
           {mesaj && <div className={'not ' + (mesaj.h ? 'kirmizi' : 'yesil')}>{mesaj.t}</div>}
           <button className="btn ana" disabled={mesgul || !okundu} style={{ minHeight: 42 }}>{mesgul ? 'Giriş yapılıyor…' : 'Giriş yap'}</button>
           <p className="kucuk ikincil" style={{ margin: 0, lineHeight: 1.5 }}>Hesaplar yöneticiler tarafından açılır. Hesabınız yoksa kurum yöneticinize ya da İl AFAD’a başvurun.</p>
-          <div className="satir" style={{ justifyContent: 'space-between' }}><YukleDugmesi /><span /></div>
+          <div className="satir" style={{ justifyContent: 'space-between' }}><YukleDugmesi /><button type="button" onClick={() => setTanitimAc(true)} style={{ border: 0, background: 'none', color: 'var(--mavi)', cursor: 'pointer', fontSize: 13 }}>Tanıtımı izle</button></div>
         </form>
       </section>
 
-      {!okundu && (
+      {tanitim && <Tanitim onBitti={tanitimBitti} />}
+      {!tanitim && !okundu && (
         <div className="ortu"><div className="pencere" role="dialog" aria-modal="true" aria-labelledby="uy-b">
           <div className="p-bas" id="uy-b">Önemli bilgilendirme</div>
           <div style={{ padding: '16px 22px', overflow: 'auto' }}>

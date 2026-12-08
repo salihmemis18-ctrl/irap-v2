@@ -1,4 +1,4 @@
-/* İlk kurulumda yüklenen 39 ilçe belediyesi ve 47 kurum. Kurum listesi kurulumdan sonra panelden düzenlenebilir. */
+/* İlk kurulumda yüklenen 39 ilçe belediyesi ve İRAP eylemi bulunan 47 kurum (İl AFAD resmi listesi). Kurumlar panelden eklenip düzenlenebilir. */
 import type { Birim } from './tipler';
 
 export const TOHUM_BIRIMLER: Birim[] = [
@@ -237,214 +237,232 @@ export const TOHUM_BIRIMLER: Birim[] = [
 "kisaAd": "Zeytinburnu"
 },
 {
-"id": "kurum-iski",
-"tur": "kurum",
-"ad": "İSKİ",
-"kisaAd": "İSKİ"
-},
-{
-"id": "kurum-igdas",
-"tur": "kurum",
-"ad": "İGDAŞ",
-"kisaAd": "İGDAŞ"
-},
-{
 "id": "kurum-istanbul-buyuksehir-belediyesi",
 "tur": "kurum",
-"ad": "İstanbul Büyükşehir Belediyesi",
-"kisaAd": "İstanbul Büyükşehir Belediyesi"
-},
-{
-"id": "kurum-ibb-akom",
-"tur": "kurum",
-"ad": "İBB AKOM",
-"kisaAd": "İBB AKOM"
-},
-{
-"id": "kurum-ibb-itfaiye-daire-baskanligi",
-"tur": "kurum",
-"ad": "İBB İtfaiye Daire Başkanlığı",
-"kisaAd": "İBB İtfaiye Daire Başkanlığı"
-},
-{
-"id": "kurum-ibb-deprem-risk-yonetimi-d-b",
-"tur": "kurum",
-"ad": "İBB Deprem Risk Yönetimi D.B.",
-"kisaAd": "İBB Deprem Risk Yönetimi D.B."
-},
-{
-"id": "kurum-iett",
-"tur": "kurum",
-"ad": "İETT",
-"kisaAd": "İETT"
-},
-{
-"id": "kurum-metro-istanbul",
-"tur": "kurum",
-"ad": "Metro İstanbul",
-"kisaAd": "Metro İstanbul"
-},
-{
-"id": "kurum-istac",
-"tur": "kurum",
-"ad": "İSTAÇ",
-"kisaAd": "İSTAÇ"
-},
-{
-"id": "kurum-isfalt",
-"tur": "kurum",
-"ad": "İSFALT",
-"kisaAd": "İSFALT"
-},
-{
-"id": "kurum-bedas",
-"tur": "kurum",
-"ad": "BEDAŞ",
-"kisaAd": "BEDAŞ"
-},
-{
-"id": "kurum-ayedas",
-"tur": "kurum",
-"ad": "AYEDAŞ",
-"kisaAd": "AYEDAŞ"
-},
-{
-"id": "kurum-teias-1-bolge-mudurlugu",
-"tur": "kurum",
-"ad": "TEİAŞ 1. Bölge Müdürlüğü",
-"kisaAd": "TEİAŞ 1. Bölge Müdürlüğü"
-},
-{
-"id": "kurum-botas-istanbul-bolge",
-"tur": "kurum",
-"ad": "BOTAŞ İstanbul Bölge",
-"kisaAd": "BOTAŞ İstanbul Bölge"
-},
-{
-"id": "kurum-dsi-14-bolge-mudurlugu",
-"tur": "kurum",
-"ad": "DSİ 14. Bölge Müdürlüğü",
-"kisaAd": "DSİ 14. Bölge Müdürlüğü"
-},
-{
-"id": "kurum-karayollari-1-bolge-mudurlugu",
-"tur": "kurum",
-"ad": "Karayolları 1. Bölge Müdürlüğü",
-"kisaAd": "Karayolları 1. Bölge Müdürlüğü"
-},
-{
-"id": "kurum-tcdd-1-bolge-mudurlugu",
-"tur": "kurum",
-"ad": "TCDD 1. Bölge Müdürlüğü",
-"kisaAd": "TCDD 1. Bölge Müdürlüğü"
-},
-{
-"id": "kurum-kiyi-emniyeti-genel-mudurlugu",
-"tur": "kurum",
-"ad": "Kıyı Emniyeti Genel Müdürlüğü",
-"kisaAd": "Kıyı Emniyeti Genel Müdürlüğü"
-},
-{
-"id": "kurum-istanbul-liman-baskanligi",
-"tur": "kurum",
-"ad": "İstanbul Liman Başkanlığı",
-"kisaAd": "İstanbul Liman Başkanlığı"
-},
-{
-"id": "kurum-dhmi-istanbul",
-"tur": "kurum",
-"ad": "DHMİ İstanbul",
-"kisaAd": "DHMİ İstanbul"
-},
-{
-"id": "kurum-il-milli-egitim-mudurlugu",
-"tur": "kurum",
-"ad": "İl Milli Eğitim Müdürlüğü",
-"kisaAd": "İl Milli Eğitim Müdürlüğü"
-},
-{
-"id": "kurum-il-saglik-mudurlugu",
-"tur": "kurum",
-"ad": "İl Sağlık Müdürlüğü",
-"kisaAd": "İl Sağlık Müdürlüğü"
+"ad": "İstanbul Büyükşehir Belediye Başkanlığı",
+"kisaAd": "İBB"
 },
 {
 "id": "kurum-cevre-sehircilik-ve-iklim-deg-il-md",
 "tur": "kurum",
-"ad": "Çevre, Şehircilik ve İklim Değ. İl Md.",
-"kisaAd": "Çevre, Şehircilik ve İklim Değ. İl Md."
-},
-{
-"id": "kurum-il-tarim-ve-orman-mudurlugu",
-"tur": "kurum",
-"ad": "İl Tarım ve Orman Müdürlüğü",
-"kisaAd": "İl Tarım ve Orman Müdürlüğü"
+"ad": "İstanbul Çevre, Şehircilik ve İklim Değişikliği İl Müdürlüğü",
+"kisaAd": "Çevre Şehircilik İl Md."
 },
 {
 "id": "kurum-istanbul-orman-bolge-mudurlugu",
 "tur": "kurum",
 "ad": "İstanbul Orman Bölge Müdürlüğü",
-"kisaAd": "İstanbul Orman Bölge Müdürlüğü"
+"kisaAd": "Orman Bölge Md."
 },
 {
-"id": "kurum-il-emniyet-mudurlugu",
+"id": "kurum-iski",
 "tur": "kurum",
-"ad": "İl Emniyet Müdürlüğü",
-"kisaAd": "İl Emniyet Müdürlüğü"
+"ad": "İstanbul Su ve Kanalizasyon İdaresi Genel Müdürlüğü",
+"kisaAd": "İSKİ"
 },
 {
-"id": "kurum-il-jandarma-komutanligi",
+"id": "kurum-btk-istanbul-bolge",
 "tur": "kurum",
-"ad": "İl Jandarma Komutanlığı",
-"kisaAd": "İl Jandarma Komutanlığı"
+"ad": "Bilgi Teknolojileri ve İletişim Kurumu İstanbul Bölge Müdürlüğü",
+"kisaAd": "BTK Bölge Md."
 },
 {
-"id": "kurum-sahil-guvenlik-marmara-ve-bogazlar-bolge",
+"id": "kurum-il-sanayi-ve-teknoloji-mudurlugu",
 "tur": "kurum",
-"ad": "Sahil Güvenlik Marmara ve Boğazlar Bölge K.",
-"kisaAd": "Sahil Güvenlik Marmara ve Boğazlar Bölge K."
+"ad": "İstanbul Sanayi ve Teknoloji İl Müdürlüğü",
+"kisaAd": "Sanayi ve Teknoloji İl Md."
 },
 {
-"id": "kurum-kandilli-rasathanesi-ve-dae",
+"id": "kurum-dsi-14-bolge-mudurlugu",
 "tur": "kurum",
-"ad": "Kandilli Rasathanesi ve DAE",
-"kisaAd": "Kandilli Rasathanesi ve DAE"
+"ad": "DSİ 14. Bölge Müdürlüğü",
+"kisaAd": "DSİ 14. Bölge"
+},
+{
+"id": "kurum-igdas",
+"tur": "kurum",
+"ad": "İGDAŞ İstanbul Gaz Dağıtım San. ve Tic. A.Ş.",
+"kisaAd": "İGDAŞ"
+},
+{
+"id": "kurum-il-tarim-ve-orman-mudurlugu",
+"tur": "kurum",
+"ad": "İstanbul İl Tarım ve Orman Müdürlüğü",
+"kisaAd": "Tarım ve Orman İl Md."
+},
+{
+"id": "kurum-ayedas",
+"tur": "kurum",
+"ad": "İstanbul Anadolu Yakası Elektrik Dağıtım A.Ş.",
+"kisaAd": "AYEDAŞ"
+},
+{
+"id": "kurum-kultur-ve-turizm-il-mudurlugu",
+"tur": "kurum",
+"ad": "İstanbul İl Kültür ve Turizm Müdürlüğü",
+"kisaAd": "Kültür ve Turizm İl Md."
+},
+{
+"id": "kurum-il-saglik-mudurlugu",
+"tur": "kurum",
+"ad": "İstanbul İl Sağlık Müdürlüğü",
+"kisaAd": "İl Sağlık Md."
 },
 {
 "id": "kurum-meteoroloji-1-bolge-mudurlugu",
 "tur": "kurum",
 "ad": "Meteoroloji 1. Bölge Müdürlüğü",
-"kisaAd": "Meteoroloji 1. Bölge Müdürlüğü"
+"kisaAd": "Meteoroloji 1. Bölge"
 },
 {
-"id": "kurum-turk-kizilay-istanbul",
+"id": "kurum-turk-telekom-istanbul-bolge",
 "tur": "kurum",
-"ad": "Türk Kızılay İstanbul",
-"kisaAd": "Türk Kızılay İstanbul"
+"ad": "Türk Telekomünikasyon A.Ş.",
+"kisaAd": "Türk Telekom"
+},
+{
+"id": "kurum-bedas",
+"tur": "kurum",
+"ad": "Boğaziçi Elektrik Dağıtım A.Ş.",
+"kisaAd": "BEDAŞ"
 },
 {
 "id": "kurum-il-aile-ve-sosyal-hizmetler-md",
 "tur": "kurum",
-"ad": "İl Aile ve Sosyal Hizmetler Md.",
-"kisaAd": "İl Aile ve Sosyal Hizmetler Md."
+"ad": "İstanbul Aile ve Sosyal Hizmetler İl Müdürlüğü",
+"kisaAd": "Aile ve Sosyal Hizm. İl Md."
+},
+{
+"id": "kurum-il-milli-egitim-mudurlugu",
+"tur": "kurum",
+"ad": "İstanbul İl Milli Eğitim Müdürlüğü",
+"kisaAd": "İl Milli Eğitim Md."
+},
+{
+"id": "kurum-karayollari-1-bolge-mudurlugu",
+"tur": "kurum",
+"ad": "Karayolları 1. Bölge Müdürlüğü",
+"kisaAd": "Karayolları 1. Bölge"
+},
+{
+"id": "kurum-turkcell",
+"tur": "kurum",
+"ad": "Turkcell İletişim Hizmetleri A.Ş.",
+"kisaAd": "Turkcell"
+},
+{
+"id": "kurum-vodafone",
+"tur": "kurum",
+"ad": "Vodafone Telekomünikasyon A.Ş.",
+"kisaAd": "Vodafone"
+},
+{
+"id": "kurum-birlik-osb",
+"tur": "kurum",
+"ad": "Birlik Organize Sanayi Bölgesi",
+"kisaAd": "Birlik OSB"
+},
+{
+"id": "kurum-il-planlama-ve-koordinasyon",
+"tur": "kurum",
+"ad": "İl Planlama ve Koordinasyon Müdürlüğü",
+"kisaAd": "İl Planlama ve Koord."
+},
+{
+"id": "kurum-anadolu-yakasi-osb",
+"tur": "kurum",
+"ad": "İstanbul Anadolu Yakası Organize Sanayi Bölgesi",
+"kisaAd": "Anadolu Yakası OSB"
+},
+{
+"id": "kurum-beylikduzu-osb",
+"tur": "kurum",
+"ad": "İstanbul Beylikdüzü Organize Sanayi Bölgesi",
+"kisaAd": "Beylikdüzü OSB"
+},
+{
+"id": "kurum-deri-osb",
+"tur": "kurum",
+"ad": "İstanbul Deri Organize Sanayi Bölgesi",
+"kisaAd": "Deri OSB"
+},
+{
+"id": "kurum-dudullu-osb",
+"tur": "kurum",
+"ad": "İstanbul Dudullu Organize Sanayi Bölgesi",
+"kisaAd": "Dudullu OSB"
 },
 {
 "id": "kurum-genclik-ve-spor-il-mudurlugu",
 "tur": "kurum",
-"ad": "Gençlik ve Spor İl Müdürlüğü",
-"kisaAd": "Gençlik ve Spor İl Müdürlüğü"
+"ad": "İstanbul Gençlik ve Spor İl Müdürlüğü",
+"kisaAd": "Gençlik ve Spor İl Md."
 },
 {
-"id": "kurum-kultur-ve-turizm-il-mudurlugu",
+"id": "kurum-ikitelli-osb",
 "tur": "kurum",
-"ad": "Kültür ve Turizm İl Müdürlüğü",
-"kisaAd": "Kültür ve Turizm İl Müdürlüğü"
+"ad": "İstanbul İkitelli Organize Sanayi Bölgesi",
+"kisaAd": "İkitelli OSB"
 },
 {
-"id": "kurum-vakiflar-istanbul-bolge-mudurlugu",
+"id": "kurum-il-afad",
 "tur": "kurum",
-"ad": "Vakıflar İstanbul Bölge Müdürlüğü",
-"kisaAd": "Vakıflar İstanbul Bölge Müdürlüğü"
+"ad": "İstanbul İl Afet ve Acil Durum Müdürlüğü",
+"kisaAd": "İl AFAD"
+},
+{
+"id": "kurum-il-goc-idaresi",
+"tur": "kurum",
+"ad": "İstanbul İl Göç İdaresi Müdürlüğü",
+"kisaAd": "İl Göç İdaresi Md."
+},
+{
+"id": "kurum-tuzla-kimya-osb",
+"tur": "kurum",
+"ad": "İstanbul Tuzla Kimya Sanayicileri Organize Sanayi Bölgesi",
+"kisaAd": "Tuzla Kimya OSB"
+},
+{
+"id": "kurum-tuzla-osb",
+"tur": "kurum",
+"ad": "İstanbul Tuzla Organize Sanayi Bölgesi",
+"kisaAd": "Tuzla OSB"
+},
+{
+"id": "kurum-kandilli-rasathanesi-ve-dae",
+"tur": "kurum",
+"ad": "Kandilli Rasathanesi ve Deprem Araştırma Enstitüsü Müdürlüğü",
+"kisaAd": "Kandilli Rasathanesi"
+},
+{
+"id": "kurum-kiyi-emniyeti-genel-mudurlugu",
+"tur": "kurum",
+"ad": "Kıyı Emniyeti Genel Müdürlüğü",
+"kisaAd": "Kıyı Emniyeti"
+},
+{
+"id": "kurum-ulastirma-altyapi-bolge",
+"tur": "kurum",
+"ad": "T.C. Ulaştırma ve Altyapı Bakanlığı İstanbul Bölge Müdürlüğü",
+"kisaAd": "Ulaştırma Bölge Md."
+},
+{
+"id": "kurum-teias-1-bolge-mudurlugu",
+"tur": "kurum",
+"ad": "TEİAŞ 1. Bölge Müdürlüğü",
+"kisaAd": "TEİAŞ 1. Bölge"
+},
+{
+"id": "kurum-teias-4-bolge",
+"tur": "kurum",
+"ad": "TEİAŞ 4. Bölge Müdürlüğü",
+"kisaAd": "TEİAŞ 4. Bölge"
+},
+{
+"id": "kurum-dask",
+"tur": "kurum",
+"ad": "Doğal Afet Sigortaları Kurumu",
+"kisaAd": "DASK"
 },
 {
 "id": "kurum-il-muftulugu",
@@ -453,69 +471,51 @@ export const TOHUM_BIRIMLER: Birim[] = [
 "kisaAd": "İl Müftülüğü"
 },
 {
-"id": "kurum-il-defterdarligi",
+"id": "kurum-iskur-il",
 "tur": "kurum",
-"ad": "İl Defterdarlığı",
-"kisaAd": "İl Defterdarlığı"
+"ad": "İstanbul Çalışma ve İş Kurumu İl Müdürlüğü",
+"kisaAd": "İŞKUR İl Md."
 },
 {
-"id": "kurum-tapu-ve-kadastro-i-bolge-mudurlugu",
+"id": "kurum-dogalgaz-santrallari",
 "tur": "kurum",
-"ad": "Tapu ve Kadastro I. Bölge Müdürlüğü",
-"kisaAd": "Tapu ve Kadastro I. Bölge Müdürlüğü"
+"ad": "İstanbul Doğalgaz Santralları İşletme Müdürlüğü",
+"kisaAd": "Doğalgaz Santralları"
 },
 {
-"id": "kurum-toki-istanbul",
+"id": "kurum-ipkb",
 "tur": "kurum",
-"ad": "TOKİ İstanbul",
-"kisaAd": "TOKİ İstanbul"
-},
-{
-"id": "kurum-turk-telekom-istanbul-bolge",
-"tur": "kurum",
-"ad": "Türk Telekom İstanbul Bölge",
-"kisaAd": "Türk Telekom İstanbul Bölge"
-},
-{
-"id": "kurum-ptt-istanbul-basmudurlugu",
-"tur": "kurum",
-"ad": "PTT İstanbul Başmüdürlüğü",
-"kisaAd": "PTT İstanbul Başmüdürlüğü"
+"ad": "İstanbul Proje Koordinasyon Birimi",
+"kisaAd": "İPKB"
 },
 {
 "id": "kurum-il-ticaret-mudurlugu",
 "tur": "kurum",
-"ad": "İl Ticaret Müdürlüğü",
-"kisaAd": "İl Ticaret Müdürlüğü"
+"ad": "İstanbul Ticaret İl Müdürlüğü",
+"kisaAd": "Ticaret İl Md."
 },
 {
-"id": "kurum-il-sanayi-ve-teknoloji-mudurlugu",
+"id": "kurum-tapu-kadastro-2-bolge",
 "tur": "kurum",
-"ad": "İl Sanayi ve Teknoloji Müdürlüğü",
-"kisaAd": "İl Sanayi ve Teknoloji Müdürlüğü"
+"ad": "Tapu ve Kadastro İstanbul II. Bölge Müdürlüğü",
+"kisaAd": "Tapu Kadastro II. Bölge"
 },
 {
-"id": "kurum-tuzla-kimya-osb",
+"id": "kurum-tcdd-1-bolge-mudurlugu",
 "tur": "kurum",
-"ad": "Tuzla Kimya OSB",
-"kisaAd": "Tuzla Kimya OSB"
+"ad": "TCDD 1. Bölge Müdürlüğü",
+"kisaAd": "TCDD 1. Bölge"
 },
 {
-"id": "kurum-ikitelli-osb",
+"id": "kurum-tedas-5-bolge",
 "tur": "kurum",
-"ad": "İkitelli OSB",
-"kisaAd": "İkitelli OSB"
+"ad": "TEDAŞ 5. Bölge Müdürlüğü",
+"kisaAd": "TEDAŞ 5. Bölge"
 },
 {
-"id": "kurum-dudullu-osb",
+"id": "kurum-tedas-7-bolge",
 "tur": "kurum",
-"ad": "Dudullu OSB",
-"kisaAd": "Dudullu OSB"
-},
-{
-"id": "kurum-beylikduzu-osb",
-"tur": "kurum",
-"ad": "Beylikdüzü OSB",
-"kisaAd": "Beylikdüzü OSB"
+"ad": "TEDAŞ 7. Bölge Müdürlüğü",
+"kisaAd": "TEDAŞ 7. Bölge"
 }
 ];
