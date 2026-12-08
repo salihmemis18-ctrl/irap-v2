@@ -116,7 +116,7 @@ export default function AnaSayfa() {
     </section>
 
     <section id="kapsam" className={s.sayilar}>
-      {[[39, 'ilçe belediyesi'], [47, 'kurum ve kuruluş'], [6, 'afet türü'], [5, 'yıllık plan dönemi']].map(([n, t], i) => <div key={t} data-belir style={{ transitionDelay: `${i * 90}ms` }}>
+      {[[39, 'ilçe belediyesi'], [47, 'kurum ve kuruluş'], [AFET_TURLERI.length, 'afet türü'], [5, 'yıllık plan dönemi']].map(([n, t], i) => <div key={t} data-belir style={{ transitionDelay: `${i * 90}ms` }}>
         <b><Sayac hedef={n as number} /></b><span>{t}</span>
       </div>)}
     </section>
