@@ -1,7 +1,7 @@
 // İRAP Paneli service worker.
 // Sayfalar: önce ağ, ağ yoksa son kopya, o da yoksa çevrimdışı sayfası.
 // Statik dosyalar önbellekten. Firebase istekleri hiç ele alınmaz (veri her zaman canlı).
-const SURUM = 'irap-v2';
+const SURUM = 'irap-v3';
 const CEVRIMDISI = '/cevrimdisi';
 const ONCE = [CEVRIMDISI, '/icons/icon-192.png', '/icons/icon-512.png'];
 
