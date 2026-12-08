@@ -1,0 +1,103 @@
+rules_version = '2';
+
+// İRAP V2 · Firestore güvenlik kuralları
+// Yetki, users/{uid} belgesindeki rol ve birimId ile belirlenir. Hesabı pasif olan hiçbir şey okuyamaz.
+service cloud.firestore {
+  match /databases/{db}/documents {
+
+    function girisli() { return request.auth != null; }
+    function ben() { return get(/databases/$(db)/documents/users/$(request.auth.uid)).data; }
+    function kayitli() { return girisli() && exists(/databases/$(db)/documents/users/$(request.auth.uid)) && ben().aktif == true; }
+    function rolu(roller) { return kayitli() && ben().rol in roller; }
+    function il() { return rolu(['il_yonetici', 'il_yetkili', 'il_degerlendirici', 'ust_izleyici']); }
+    function ilYazar() { return rolu(['il_yonetici', 'il_yetkili']); }
+    function ilYonetici() { return rolu(['il_yonetici']); }
+    function degerlendirir() { return rolu(['il_yonetici', 'il_yetkili', 'il_degerlendirici']); }
+    function birimim(b) { return kayitli() && ben().birimId == b; }
+    function donemAcik(d) { return get(/databases/$(db)/documents/donemler/$(d)).data.durum == 'acik'; }
+    function degisenler() { return request.resource.data.diff(resource.data).affectedKeys(); }
+
+    // ---- Kurulum: sistemdeki ilk il yöneticisi bir kez, kendini tanımlar ----
+    match /sistem/kurulum {
+      allow read: if girisli();
+      allow create: if girisli()
+        && !exists(/databases/$(db)/documents/sistem/kurulum)
+        && request.resource.data.yonetici == request.auth.uid
+        && getAfter(/databases/$(db)/documents/users/$(request.auth.uid)).data.rol == 'il_yonetici';
+      allow update, delete: if false;
+    }
+
+    // ---- Kullanıcılar ----
+    match /users/{uid} {
+      allow read: if girisli() && request.auth.uid == uid
+        || il()
+        || kayitli() && ben().birimId != null && resource.data.birimId == ben().birimId;
+
+      // ilk kurulum
+      allow create: if girisli() && request.auth.uid == uid
+        && !exists(/databases/$(db)/documents/sistem/kurulum)
+        && request.resource.data.rol == 'il_yonetici'
+        && getAfter(/databases/$(db)/documents/sistem/kurulum).data.yonetici == uid;
+
+      // il yöneticisi her rolü; il yetkilisi yalnız birim rollerini; birim yöneticisi kendi biriminde veri girici / izleyici
+      allow create, update: if ilYonetici()
+        || ilYazar() && request.resource.data.rol in ['birim_yonetici', 'veri_girici', 'izleyici'] && request.resource.data.birimId != null
+           && (resource == null || resource.data.rol in ['birim_yonetici', 'veri_girici', 'izleyici'])
+        || rolu(['birim_yonetici']) && request.resource.data.birimId == ben().birimId
+           && request.resource.data.rol in ['veri_girici', 'izleyici']
+           && (resource == null || resource.data.birimId == ben().birimId && resource.data.rol in ['veri_girici', 'izleyici']);
+
+      // herkes kendi adını ve telefonunu güncelleyebilir; rol, birim ve durum değiştiremez
+      allow update: if kayitli() && request.auth.uid == uid && degisenler().hasOnly(['ad', 'telefon']);
+      allow delete: if false; // kullanıcı silinmez, pasife alınır
+    }
+
+    // ---- Tanımlar ----
+    match /birimler/{id} { allow read: if kayitli(); allow write: if ilYazar(); }
+    match /donemler/{id} { allow read: if kayitli(); allow write: if ilYonetici(); }
+    match /eylemler/{kod} { allow read: if kayitli(); allow create, update: if ilYazar(); allow delete: if ilYazar(); }
+
+    match /atamalar/{id} {
+      allow read: if il() || kayitli() && resource.data.birimId == ben().birimId;
+      allow write: if ilYazar();
+    }
+
+    // ---- Cevaplar: dönem × eylem × birim ----
+    match /cevaplar/{id} {
+      function kimlikDogru() { return id == request.resource.data.donemId + '__' + request.resource.data.eylemKod + '__' + request.resource.data.birimId; }
+      function atamaAktif() { return get(/databases/$(db)/documents/atamalar/$(request.resource.data.eylemKod + '__' + request.resource.data.birimId)).data.durum == 'aktif'; }
+      function birimYazar() { return rolu(['birim_yonetici', 'veri_girici']) && birimim(request.resource.data.birimId); }
+
+      allow read: if il() || kayitli() && resource.data.birimId == ben().birimId;
+
+      // birim: açık dönemde, aktif atamada, kendi kaydını taslak / gönderildi olarak yazar
+      allow create: if birimYazar() && kimlikDogru() && atamaAktif() && donemAcik(request.resource.data.donemId)
+        && request.resource.data.durum in ['taslak', 'gonderildi']
+        && request.resource.data.guncelleyen == request.auth.uid;
+
+      allow update: if kimlikDogru() && donemAcik(request.resource.data.donemId) && request.resource.data.guncelleyen == request.auth.uid && (
+          // veri girici: taslak / gönderildi / iade iken düzenler, geri çeker, gönderir
+          birimYazar() && resource.data.durum in ['taslak', 'gonderildi', 'iade'] && request.resource.data.durum in ['taslak', 'gonderildi']
+          // birim yöneticisi: gönderileni onaylar ya da geri çeker
+          || rolu(['birim_yonetici']) && birimim(resource.data.birimId) && resource.data.durum in ['gonderildi', 'birim_onayli'] && request.resource.data.durum in ['taslak', 'birim_onayli']
+          // İl AFAD: birim onaylıyı onaylar ya da iade eder; onaylıyı geri açabilir
+          || degerlendirir() && resource.data.durum in ['birim_onayli', 'gonderildi', 'onayli'] && request.resource.data.durum in ['onayli', 'iade']
+             && degisenler().hasOnly(['durum', 'ilNotu', 'guncelleyen', 'zaman', 'degerlendiren'])
+        );
+
+      // ilçeler girdikleri veriyi silebilir: yalnız taslak / iade, açık dönemde
+      allow delete: if rolu(['birim_yonetici', 'veri_girici']) && birimim(resource.data.birimId)
+        && resource.data.durum in ['taslak', 'iade'] && donemAcik(resource.data.donemId);
+    }
+
+    // ---- Değişiklik geçmişi: yalnız eklenir ----
+    match /gecmis/{id} {
+      allow create: if kayitli() && request.resource.data.kim == request.auth.uid;
+      allow read: if il() || kayitli() && resource.data.birimId == ben().birimId;
+      allow update, delete: if false;
+    }
+
+    // ---- Duyurular ----
+    match /duyurular/{id} { allow read: if kayitli(); allow write: if ilYazar(); }
+  }
+}
