@@ -17,6 +17,42 @@ const ADIMLAR = [
   { ust: 'Onay zinciri', bas: 'Onaylanan veri il geneline yansır', alt: 'Birim yöneticisi gönderir, İl AFAD onaylar ya da gerekçesiyle iade eder. Genel toplamda yalnızca onaylı veri sayılır; her işlem kim, ne zaman bilgisiyle kayıtlıdır.', g: 'onay' },
 ];
 
+
+const I: Record<string, React.ReactNode> = {
+  ilerleme: <path d="M4 18 9 12l4 3 7-9M15 6h5v5" />,
+  rol: <><circle cx="9" cy="8" r="3.2" /><path d="M3.5 19c.8-3.2 3-5 5.5-5s4.7 1.8 5.5 5M16 6.5a3 3 0 0 1 0 5.6M18 14.3c1.4.7 2.3 2.4 2.6 4.7" /></>,
+  onay: <><path d="M12 3 5 6v5c0 4.4 3 8.3 7 9.6 4-1.3 7-5.2 7-9.6V6l-7-3Z" /><path d="m9 12 2.2 2.2L15.5 10" /></>,
+  donem: <><rect x="4" y="5" width="16" height="15" rx="2" /><path d="M4 10h16M9 3v4M15 3v4" /></>,
+  harita: <><path d="M9 4 3.5 6v14L9 18l6 2 5.5-2V4L15 6 9 4Z" /><path d="M9 4v14M15 6v14" /></>,
+  kayit: <><path d="M6 3h9l4 4v14H6z" /><path d="M14 3v5h5M9 12h7M9 16h5" /></>,
+  cihaz: <><rect x="3" y="4" width="13" height="10" rx="1.5" /><rect x="15" y="9" width="6" height="11" rx="1.5" /><path d="M7 18h6" /></>,
+  eposta: <><rect x="3" y="5" width="18" height="14" rx="2" /><path d="m4 7 8 6 8-6" /></>,
+  yz: <><path d="M12 3v3M12 18v3M3 12h3M18 12h3" /><rect x="7" y="7" width="10" height="10" rx="2.5" /><path d="M10.5 10.2 9.5 14h1M13.5 10v4M10 12.6h1.6" /></>,
+  rapor: <><path d="M6 3h9l4 4v14H6z" /><path d="M10 17v-3M13 17v-6M16 17v-4" /></>,
+  karsilastir: <><path d="M5 20V9M10 20V4M15 20v-8M20 20v-5" /></>,
+  duyuru: <><path d="M4 10v4l3 .5L9 19h2l-.8-4.2L18 17V7L7 9.5 4 10Z" /></>,
+  toplu: <><rect x="4" y="4" width="16" height="16" rx="2" /><path d="M8 9h8M8 13h8M8 17h5" /></>,
+};
+const Ikon = ({ ad }: { ad: string }) => <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.6" strokeLinecap="round" strokeLinejoin="round" aria-hidden>{I[ad]}</svg>;
+
+const YAYINDA = [
+  ['ilerleme', 'Kümülatif ilerleme motoru', 'Onaylı son değer dönemden döneme taşınır; yüzde, evet/hayır ve faaliyet soruları kendi kuralıyla hesaplanır.'],
+  ['rol', 'Kurum başına çok kullanıcı', 'Yedi rol: il yöneticisi, il yetkilisi, değerlendirici, üst izleyici, birim yöneticisi, veri girici ve izleyici.'],
+  ['onay', 'Onay ve iade zinciri', 'Birim onayından il onayına; iade edilen veri gerekçesiyle geri döner, genel toplama yalnızca onaylı veri girer.'],
+  ['donem', 'Dönem açma ve kilitleme', 'Dönem kapanınca veri girişi kilitlenir, geçmiş dönemler görüntülenmeye açık kalır.'],
+  ['harita', 'İstanbul haritası ve genel toplam', 'İlçe ilçe ilerleme haritada; afet türüne, eyleme ve birime göre genel toplam.'],
+  ['kayit', 'Her işlem kayıt altında', 'Kim, neyi, ne zaman değiştirdi; geri alınamaz işlem geçmişi.'],
+  ['cihaz', 'Bilgisayara ve telefona yüklenir', 'Uygulama gibi kurulur, bağlantı koptuğunda girilen veri kaybolmaz.'],
+];
+const GELIYOR = [
+  ['eposta', 'E-posta hatırlatmaları', 'Dönem sonu yaklaşırken veri girmeyen ya da iadesi bekleyen birimlere kurumsal e-posta.'],
+  ['yz', 'Yapay zekâ dönem yorumu', 'Toplu verilerden dönem değerlendirmesi ve tutarsızlık uyarısı; kişisel veri kullanılmaz.'],
+  ['rapor', 'Tek tıkla rapor', 'Dönem durum raporu PDF, Word ve Excel olarak; makam sunumuna hazır.'],
+  ['karsilastir', 'İlçe karşılaştırma', 'Benzer ilçeleri eylem ve afet türü bazında yan yana görme.'],
+  ['duyuru', 'AFAD İstanbul Bilgilendiriyor', 'Duyurular ve kılavuza dayalı rehber notları tüm birimlerin ana sayfasında.'],
+  ['toplu', 'Toplu eylem yükleme', '2027 eylem listesinin tablodan tek seferde sisteme aktarılması.'],
+];
+
 function Gorsel({ g }: { g: string }) {
   if (g === 'atama') return <div className={s.kart}>
     <div className={s.kod}>DEP-014 <span>Deprem</span></div>
@@ -84,7 +120,7 @@ export default function AnaSayfa() {
   return <main className={s.sayfa}>
     <nav className={s.nav + (kaydi ? ' ' + s.navDolu : '')}>
       <Link href="/" aria-label="Ana sayfa"><Marka koyu /></Link>
-      <div className={s.navLink}><a href="#nasil">Nasıl çalışır</a><a href="#kapsam">Kapsam</a><a href="#ilkeler">İlkeler</a></div>
+      <div className={s.navLink}><a href="#nasil">Nasıl çalışır</a><a href="#ozellikler">Özellikler</a><a href="#kapsam">Kapsam</a><a href="#ilkeler">İlkeler</a></div>
       <Link href={cta.href} className={s.navBtn}>{cta.t}</Link>
     </nav>
 
@@ -135,6 +171,18 @@ export default function AnaSayfa() {
         </div>
         <div className={s.yapiskan}><div className={s.sahne} key={adim}><Gorsel g={ADIMLAR[adim].g} /></div>
           <div className={s.noktalar}>{ADIMLAR.map((_, i) => <i key={i} className={adim === i ? s.dolu : ''} />)}</div></div>
+      </div>
+    </section>
+
+    <section id="ozellikler" className={s.ozellik}>
+      <div className={s.hikayeBas} data-belir><div className={s.ust}>Özellikler</div><h2>Bugün çalışanlar,<br />yakında gelenler.</h2></div>
+      <div className={s.ozBaslik} data-belir><span className={s.rozetY}>● Yayında</span></div>
+      <div className={s.ozIzgara}>
+        {YAYINDA.map(([ik, b, t], i) => <div key={b} className={s.oz} data-belir style={{ transitionDelay: `${(i % 4) * 70}ms` }}><span className={s.ozIkon}><Ikon ad={ik} /></span><h3>{b}</h3><p>{t}</p></div>)}
+      </div>
+      <div className={s.ozBaslik} data-belir><span className={s.rozetG}>● Geliştiriliyor</span><em>Ücretsiz altyapıyla, kurum içinde.</em></div>
+      <div className={s.ozIzgara}>
+        {GELIYOR.map(([ik, b, t], i) => <div key={b} className={s.oz + ' ' + s.ozGel} data-belir style={{ transitionDelay: `${(i % 4) * 70}ms` }}><span className={s.ozIkon}><Ikon ad={ik} /></span><h3>{b}</h3><p>{t}</p><span className={s.yakinda}>Yakında</span></div>)}
       </div>
     </section>
 
