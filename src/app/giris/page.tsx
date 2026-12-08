@@ -1,11 +1,11 @@
 'use client';
 import { useEffect, useState } from 'react';
-import Link from 'next/link';
 import { useRouter } from 'next/navigation';
 import { sendPasswordResetEmail, signInWithEmailAndPassword } from 'firebase/auth';
 import { auth } from '@/lib/firebase';
 import { useOturum } from '@/lib/oturum';
 import { gecmiseYaz } from '@/lib/veri';
+import { YukleDugmesi } from '@/components/pwa';
 
 const UYARI = [
   <>Bu panel, AFAD Başkanlığının resmi İRAP sisteminin <b>yerine geçmez</b>; İstanbul İl AFAD Müdürlüğünün izleme ve analiz aracıdır.</>,
@@ -67,7 +67,7 @@ export default function Giris() {
           {mesaj && <div className={'not ' + (mesaj.h ? 'kirmizi' : 'yesil')}>{mesaj.t}</div>}
           <button className="btn ana" disabled={mesgul || !okundu} style={{ minHeight: 42 }}>{mesgul ? 'Giriş yapılıyor…' : 'Giriş yap'}</button>
           <p className="kucuk ikincil" style={{ margin: 0, lineHeight: 1.5 }}>Hesaplar yöneticiler tarafından açılır. Hesabınız yoksa kurum yöneticinize ya da İl AFAD’a başvurun.</p>
-          <p className="kucuk" style={{ margin: 0 }}><Link href="/kurulum" style={{ color: 'var(--soluk)' }}>İlk kurulum</Link></p>
+          <div className="satir" style={{ justifyContent: 'space-between' }}><YukleDugmesi /><span /></div>
         </form>
       </section>
 

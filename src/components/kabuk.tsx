@@ -7,6 +7,7 @@ import { useOturum } from '@/lib/oturum';
 import { useKoleksiyon } from '@/lib/veri';
 import { ROL_AD, type Birim, type Donem, type Eylem } from '@/lib/tipler';
 import { Yukleniyor } from './ui';
+import { YukleDugmesi } from './pwa';
 
 interface Tanimlar { donemler: Donem[]; aktifDonem: Donem | null; sonDonem: Donem | null; birimler: Birim[]; birimAd: (id: string) => string; eylemler: Eylem[]; hazir: boolean; }
 const TCtx = createContext<Tanimlar>({ donemler: [], aktifDonem: null, sonDonem: null, birimler: [], birimAd: x => x, eylemler: [], hazir: false });
@@ -47,6 +48,7 @@ function UstBar({ il }: { il: boolean }) {
         {d && (il ? <Link href="/il/donemler" className={'donem-rozet' + (d.durum === 'acik' ? '' : ' kilitli')}><i />{d.ad}{d.durum === 'acik' ? '' : ' · kilitli'}</Link>
                   : <span className={'donem-rozet' + (d.durum === 'acik' ? '' : ' kilitli')}><i />{d.ad}{d.durum === 'acik' ? '' : ' · kilitli'}</span>)}
         <div className="kim"><span className="av">{bas}</span><div>{profil?.ad}<small>{profil ? (profil.birimId ? `${birimAd(profil.birimId)} · ${ROL_AD[profil.rol]}` : ROL_AD[profil.rol]) : ''}</small></div></div>
+        <YukleDugmesi koyu />
         <button className="cikis" onClick={async () => { await cikis(); router.replace('/giris'); }}>Çıkış</button>
       </div>
     </div></header>
