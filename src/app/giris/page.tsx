@@ -31,9 +31,11 @@ export default function Giris() {
   const [goster, setG] = useState(false);
   const [mesaj, setMesaj] = useState<{ t: string; h: boolean } | null>(null);
   const [mesgul, setM] = useState(false);
-  const { user, profil, yukleniyor, ilMi } = useOturum();
+  const { user, profil, yukleniyor, ilMi, cikis } = useOturum();
+  const profilYok = !yukleniyor && !!user && !profil;
+  const pasif = !yukleniyor && !!profil && profil.aktif === false;
   const router = useRouter();
-  useEffect(() => { if (!yukleniyor && user && profil) router.replace(ilMi ? '/il' : '/birim'); }, [yukleniyor, user, profil, ilMi, router]);
+  useEffect(() => { if (!yukleniyor && user && profil && profil.aktif !== false) router.replace(ilMi ? '/il' : '/birim'); }, [yukleniyor, user, profil, ilMi, router]);
 
   async function gir(e: React.FormEvent) {
     e.preventDefault(); setMesaj(null); setM(true);
@@ -68,6 +70,10 @@ export default function Giris() {
             <div style={{ position: 'relative' }}><input id="s" className="girdi" type={goster ? 'text' : 'password'} autoComplete="current-password" value={sifre} onChange={x => setS(x.target.value)} required style={{ paddingRight: 76 }} />
               <button type="button" onClick={() => setG(!goster)} className="btn kucuk" style={{ position: 'absolute', right: 5, top: 5 }}>{goster ? 'Gizle' : 'Göster'}</button></div></div>
           <div className="satir" style={{ justifyContent: 'space-between' }}><span /><button type="button" onClick={unuttum} style={{ border: 0, background: 'none', color: 'var(--mavi)', cursor: 'pointer', fontSize: 13 }}>Şifremi unuttum</button></div>
+          {(profilYok || pasif) && <div className="not kirmizi" style={{ lineHeight: 1.5 }}>
+            {pasif ? 'Hesabınız kapatılmış.' : <><b>{user?.email}</b> ile giriş yapıldı, ancak bu adrese tanımlı bir panel kullanıcısı yok.</>} İl AFAD yöneticinize başvurun.
+            <div style={{ marginTop: 8 }}><button type="button" className="btn kucuk" onClick={() => cikis()}>Çıkış yap</button></div>
+          </div>}
           {mesaj && <div className={'not ' + (mesaj.h ? 'kirmizi' : 'yesil')}>{mesaj.t}</div>}
           <button className="btn ana" disabled={mesgul || !okundu} style={{ minHeight: 42 }}>{mesgul ? 'Giriş yapılıyor…' : 'Giriş yap'}</button>
           <p className="kucuk ikincil" style={{ margin: 0, lineHeight: 1.5 }}>Hesaplar yöneticiler tarafından açılır. Hesabınız yoksa kurum yöneticinize ya da İl AFAD’a başvurun.</p>
