@@ -7,6 +7,7 @@ import { useOturum } from '@/lib/oturum';
 import { gecmiseYaz } from '@/lib/veri';
 import { YukleDugmesi } from '@/components/pwa';
 import { Tanitim } from '@/components/tanitim';
+import { IrapAmblem, Marka } from '@/components/marka';
 
 const TK = 'irap-tanitim-1';
 const bos = () => () => {};
@@ -56,7 +57,7 @@ export default function Giris() {
   return (
     <main style={{ minHeight: '100vh', display: 'grid', gridTemplateColumns: 'minmax(0,1.1fr) minmax(380px,1fr)', background: '#fff' }}>
       <section style={{ background: 'var(--lacivert)', color: '#fff', position: 'relative', overflow: 'hidden', padding: '48px 56px', display: 'flex', flexDirection: 'column' }}>
-        <div className="logo"><b>AFAD</b><span style={{ display: 'block' }}><strong>İSTANBUL VALİLİĞİ</strong>İl Afet ve Acil Durum Müdürlüğü</span></div>
+        <div><Marka koyu buyuk altYazi={"İstanbul Valiliği\nİl Afet ve Acil Durum Müdürlüğü"} /></div>
         <div style={{ marginTop: '14vh', maxWidth: 560 }}>
           <div style={{ fontSize: 13, fontWeight: 700, letterSpacing: '.14em', color: '#E8A262' }}>İL AFET RİSK AZALTMA PLANI · 2027–2031</div>
           <h1 style={{ fontSize: 44, lineHeight: 1.1, margin: '14px 0 0', fontWeight: 800 }}>Risk Yönetim Paneli</h1>
@@ -67,6 +68,7 @@ export default function Giris() {
       </section>
       <section style={{ display: 'flex', alignItems: 'center', justifyContent: 'center', padding: 40 }}>
         <form onSubmit={gir} style={{ width: 'min(400px, 100%)', display: 'flex', flexDirection: 'column', gap: 14 }}>
+          <div style={{ textAlign: 'center', marginBottom: 10 }}><IrapAmblem /></div>
           <div><h2 style={{ margin: 0, fontSize: 22 }}>Giriş</h2><p className="ikincil" style={{ margin: '6px 0 0' }}>Kurumsal e-posta adresinizle giriş yapın.</p></div>
           <div className="alan"><label htmlFor="e">E-posta</label><input id="e" className="girdi" type="email" autoComplete="username" value={eposta} onChange={x => setE(x.target.value)} required /></div>
           <div className="alan"><label htmlFor="s">Şifre</label>

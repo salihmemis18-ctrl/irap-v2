@@ -1,4 +1,5 @@
 'use client';
+import { Marka } from './marka';
 import Link from 'next/link';
 import { usePathname, useRouter } from 'next/navigation';
 import { createContext, useContext, useEffect, useMemo, type ReactNode } from 'react';
@@ -40,7 +41,7 @@ function UstBar({ il }: { il: boolean }) {
   const bas = (profil?.ad ?? '').split(' ').filter(Boolean).slice(0, 2).map(x => x[0]).join('').toLocaleUpperCase('tr');
   return (
     <header className="ust"><div className="ust-ic">
-      <div className="logo"><b>AFAD</b><span><strong>İL AFET RİSK AZALTMA PLANI</strong>İstanbul · Risk Yönetim Paneli</span></div>
+      <div><Marka koyu altYazi={"İstanbul İl Afet Risk Azaltma Planı\nRisk Yönetim Paneli"} /></div>
       <nav className="nav" aria-label="Ana menü">
         {nav.map(([h, t]) => <Link key={h} href={h} className={(h === '/il' || h === '/birim' ? yol === h : yol.startsWith(h)) ? 'aktif' : ''}>{t}</Link>)}
       </nav>

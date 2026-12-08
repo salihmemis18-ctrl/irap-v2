@@ -2,6 +2,7 @@
 import { useEffect, useState } from 'react';
 import H from '@/lib/harita-veri.json';
 import s from './tanitim.module.css';
+import { Marka } from './marka';
 
 const SURE = 5200;
 const ILCE = Object.entries(H.ilce as Record<string, { d: string }>);
@@ -56,7 +57,7 @@ export function Tanitim({ onBitti }: { onBitti: () => void }) {
   const sh = SAHNELER[i];
   return <div className={s.ortu} role="dialog" aria-modal="true" aria-label="Panel tanıtımı">
     <div className={s.cubuklar}>{SAHNELER.map((_, j) => <button key={j} aria-label={`${j + 1}. sahne`} onClick={() => setI(j)}><i className={j < i ? s.dolu : j === i ? s.akar : ''} style={j === i ? { animationDuration: `${SURE}ms` } : undefined} /></button>)}</div>
-    <div className={s.ust}><div className={s.logo}><b>AFAD</b><span>İstanbul İl Afet ve Acil Durum Müdürlüğü</span></div><button className={s.gec} onClick={onBitti}>Tanıtımı geç</button></div>
+    <div className={s.ust}><div className={s.logo}><Marka koyu altYazi="İstanbul İl Afet ve Acil Durum Müdürlüğü" /></div><button className={s.gec} onClick={onBitti}>Tanıtımı geç</button></div>
     <div className={s.sahne} key={i}>
       <div className={s.metin}>
         <div className={s.ustYazi}>{String(i + 1).padStart(2, '0')} · {sh.ust}</div>

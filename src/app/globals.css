@@ -33,7 +33,7 @@ button, input, select, textarea { font: inherit; color: var(--metin); }
 .kim small { display: block; color: #9FB3D1; font-size: 11px; }
 .cikis { background: transparent; border: 1px solid #2F4B78; color: #fff; border-radius: 4px; padding: 7px 10px; font-size: 12px; cursor: pointer; }
 .cikis:hover { background: #12386C; }
-@media (max-width: 1200px) { .logo span { display: none; } .kim > div { display: none; } }
+@media (max-width: 1200px) { .marka .m-alt { display: none; } .kim > div { display: none; } }
 
 /* Sayfa */
 .alt-bar { background: #fff; border-bottom: 1px solid var(--cizgi); padding: 0 28px; min-height: 54px; display: flex; align-items: center; justify-content: space-between; gap: 12px; }
@@ -138,3 +138,20 @@ button, input, select, textarea { font: inherit; color: var(--metin); }
 .secimler-liste label span { white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
 
 .yukleniyor { padding: 60px; text-align: center; color: var(--ikincil); }
+
+/* Kurumsal yazı logosu */
+.marka { display: inline-flex; align-items: flex-end; gap: 6px; white-space: nowrap; line-height: 1; font-weight: 900; letter-spacing: -.01em; }
+.marka .m-afad { position: relative; color: #1B2C6B; font-size: 24px; font-style: italic; }
+.marka.koyu .m-afad { color: #fff; }
+.m-bayrak { position: absolute; width: 11px; height: 11px; right: -4px; top: -7px; }
+.m-irap { color: #F5821F; font-size: 24px; font-weight: 900; position: relative; display: inline-flex; letter-spacing: .01em; }
+.marka .m-irap { padding-bottom: 1px; border-bottom: 2px solid currentColor; }
+.m-i { position: relative; }
+.m-i::before { content: ''; position: absolute; left: 50%; top: -.26em; width: .26em; height: .17em; background: currentColor; transform: translateX(-40%) skewX(-22deg); }
+.marka.buyuk .m-afad, .marka.buyuk .m-irap { font-size: 34px; }
+.m-alt { align-self: center; margin-left: 10px; padding-left: 12px; border-left: 1px solid rgba(255,255,255,.25); font-size: 11px; font-weight: 500; letter-spacing: .02em; color: #9FB3D1; line-height: 1.35; white-space: pre-line; }
+.marka:not(.koyu) .m-alt { border-color: var(--cizgi); color: var(--ikincil); }
+.amblem { display: inline-flex; flex-direction: column; align-items: center; gap: 6px; white-space: nowrap; }
+.amblem .m-irap { font-size: 64px; line-height: 1; padding-top: .2em; }
+.amblem .a-alt { font-size: 15px; font-weight: 700; color: #3A4556; letter-spacing: .01em; }
+.amblem.koyu .a-alt { color: #C9D6EA; }
