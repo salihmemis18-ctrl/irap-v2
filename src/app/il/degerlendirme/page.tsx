@@ -12,7 +12,7 @@ import { gecmiseYaz, tarihYaz } from '@/lib/veri';
 
 const yaz = (v: Deger) => v === null || v === undefined ? '—' : typeof v === 'boolean' ? (v ? 'Evet' : 'Hayır') : v.toLocaleString('tr-TR');
 
-export default function OnayKuyrugu() {
+export default function Degerlendirme() {
   const { eylemler, donemler, aktifDonem, sonDonem, birimAd } = useTanimlar();
   const { cevaplar, yukleniyor } = useIlVeri();
   const { profil } = useOturum();
@@ -33,19 +33,19 @@ export default function OnayKuyrugu() {
   async function durumYaz(ids: string[], durum: 'onayli' | 'iade', ilNotu = '') {
     const b = writeBatch(db);
     ids.forEach(id => b.update(doc(db, 'cevaplar', id), { durum, ilNotu, guncelleyen: profil!.uid, zaman: Date.now(), degerlendiren: profil!.uid }));
-    await b.commit(); await gecmiseYaz(durum === 'onayli' ? 'Veri onaylandı' : 'Veri iade edildi', { adet: ids.length });
-    bildir(durum === 'onayli' ? `${ids.length} kayıt onaylandı ve genel toplama girdi.` : 'Kayıt iade edildi; birime bildirildi.'); setSec(new Set());
+    await b.commit(); await gecmiseYaz(durum === 'onayli' ? 'Veri değerlendirildi (uygun)' : 'Veri iade edildi', { adet: ids.length });
+    bildir(durum === 'onayli' ? `${ids.length} kayıt uygun bulundu ve genel toplama girdi.` : 'Kayıt iade edildi; birime bildirildi.'); setSec(new Set());
   }
 
   if (yukleniyor) return <Yukleniyor />;
   const temiz = satirlar.filter(s => s.k.length === 0).map(s => s.c.id);
   return <>
-    <AltBar baslik="Onay" alt={d?.ad} sag={<div className="seg">{([['bekleyen', 'Onay bekleyen'], ['iade', 'İade edilen'], ['onayli', 'Onaylanan']] as const).map(([k, t]) => <button key={k} className={filtre === k ? 'sec' : ''} onClick={() => { setFiltre(k); setSec(new Set()); }}>{t}</button>)}</div>} />
+    <AltBar baslik="AFAD Değerlendirmesi" alt={d?.ad} sag={<div className="seg">{([['bekleyen', 'Değerlendirme bekleyen'], ['iade', 'İade edilen'], ['onayli', 'Değerlendirilen']] as const).map(([k, t]) => <button key={k} className={filtre === k ? 'sec' : ''} onClick={() => { setFiltre(k); setSec(new Set()); }}>{t}</button>)}</div>} />
     <div className="sayfa">
-      <div className="not mavi">Genel toplama yalnız onaylanan kayıtlar girer. Kontrol uyarısı olmayan kayıtları toplu onaylayabilirsiniz; uyarılı kayıtları tek tek açıp inceleyin.</div>
+      <div className="not mavi">Genel toplama yalnız AFAD değerlendirmesinden geçen kayıtlar girer. Kontrol uyarısı olmayan kayıtları toplu olarak uygun bulabilirsiniz; uyarılı kayıtları tek tek açıp inceleyin.</div>
       <section className="kart">
         <div className="kart-bas"><h2 className="h2">{satirlar.length} kayıt</h2>{degerlendirir && filtre === 'bekleyen' && <div className="satir">
-          {sec.size > 0 && <button className="btn ana kucuk" onClick={() => durumYaz([...sec], 'onayli')}>Seçilenleri onayla ({sec.size})</button>}
+          {sec.size > 0 && <button className="btn ana kucuk" onClick={() => durumYaz([...sec], 'onayli')}>Seçilenleri uygun bul ({sec.size})</button>}
           <button className="btn cizgi kucuk" disabled={!temiz.length} onClick={() => setSec(new Set(temiz))}>Uyarısızları seç ({temiz.length})</button></div>}</div>
         <div style={{ overflowX: 'auto' }}><table className="tablo" style={{ tableLayout: 'fixed', minWidth: 900 }}>
           <colgroup><col style={{ width: 40 }} /><col style={{ width: 180 }} /><col /><col style={{ width: 140 }} /><col style={{ width: 200 }} /><col style={{ width: 100 }} /></colgroup>
@@ -74,7 +74,7 @@ function Incele({ s, birim, degerlendirir, onKapat, onayla, iade, geriAc }: { s:
   const { c, e, onceki } = s; if (!e) return null;
   const ref = c.referansDeger ?? gecerliReferans(onceki);
   return <Pencere baslik={`${birim} · ${e.kod}`} genis onKapat={onKapat} not={c.resmiYazi?.sayi ? `Resmi yazı: ${tarihYaz(c.resmiYazi.tarih)} · ${c.resmiYazi.sayi}` : 'Resmi yazı yok'}
-    alt={degerlendirir && c.durum !== 'onayli' && c.durum !== 'iade' ? <><button className="btn sil" onClick={() => not.trim().length < 5 ? bildir('İade için not yazın.', true) : iade(not.trim())}>İade et</button><button className="btn ana" onClick={onayla}>Onayla</button></>
+    alt={degerlendirir && c.durum !== 'onayli' && c.durum !== 'iade' ? <><button className="btn sil" onClick={() => not.trim().length < 5 ? bildir('İade için not yazın.', true) : iade(not.trim())}>İade et</button><button className="btn ana" onClick={onayla}>Uygun bul</button></>
       : degerlendirir && c.durum === 'onayli' ? <button className="btn" onClick={geriAc}>Düzeltme için geri aç</button> : <button className="btn" onClick={onKapat}>Kapat</button>}>
     <div className="tam"><b>{e.ad}</b></div>
     <div className="tam" style={{ overflowX: 'auto' }}><table className="tablo acik"><thead><tr><th>SORU</th><th>ÖNCEKİ</th><th>BU DÖNEM</th><th>ORAN</th></tr></thead><tbody>

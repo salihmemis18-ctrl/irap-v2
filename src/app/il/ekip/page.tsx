@@ -11,7 +11,7 @@ import { useKullanicilar } from '@/lib/veri';
 const ACIKLAMA: Record<string, string> = {
   il_yonetici: 'Her şey: il kullanıcıları, dönem açma ve kilitleme. En az 2 kişi.',
   il_yetkili: 'Eylem, soru, atama ve kapatma; belediye ve kurum yöneticisi tanımlama.',
-  il_degerlendirici: 'Gelen verileri onaylama ve iade etme. Kullanıcı ekleyemez.',
+  il_degerlendirici: 'Gelen verileri AFAD adına değerlendirir: uygun bulur ya da iade eder. Kullanıcı ekleyemez.',
   ust_izleyici: 'Tüm ekranları görür, rapor alır. Değişiklik yapamaz.',
 };
 

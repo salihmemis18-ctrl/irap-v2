@@ -13,8 +13,8 @@ const ILCE = Object.entries(H.ilce as Record<string, Ilce>).sort((a, b) => a[1].
 const ADIMLAR = [
   { ust: 'Eylemler', bas: 'Her eylemin bir sahibi var', alt: 'İl AFAD eylemi tanımlar, sorularını yazar ve sorumlu birimlere atar. Eylem kodu sistemce verilir; kapsam dışı ya da kapanan atamalar hesaba girmez.', g: 'atama' },
   { ust: 'Veri girişi', bas: 'Her sayı bir resmi yazıya dayanır', alt: 'Birimler değerleri dayandığı resmi yazının tarih ve sayısıyla girer. Referansı aşan ya da önceki dönemden düşen değerler girilirken yakalanır.', g: 'form' },
-  { ust: 'Kümülatif ilerleme', bas: 'Yeni dönem sıfırdan başlamaz', alt: 'Onaylı son değer bir sonraki döneme taşınır, güncellenmeyen birim işaretlenir. %38’den %40’a; ne kayıp ne çift sayım.', g: 'ilerleme' },
-  { ust: 'Onay zinciri', bas: 'Onaylanan veri il geneline yansır', alt: 'Birim yöneticisi gönderir, İl AFAD onaylar ya da gerekçesiyle iade eder. Genel toplamda yalnızca onaylı veri sayılır; her işlem kim, ne zaman bilgisiyle kayıtlıdır.', g: 'onay' },
+  { ust: 'Kümülatif ilerleme', bas: 'Yeni dönem sıfırdan başlamaz', alt: 'AFAD değerlendirmesinden geçen son değer bir sonraki döneme taşınır, güncellenmeyen birim işaretlenir. %38’den %40’a; ne kayıp ne çift sayım.', g: 'ilerleme' },
+  { ust: 'AFAD değerlendirmesi', bas: 'Değerlendirilen veri il geneline yansır', alt: 'Birim yöneticisi gönderir, İl AFAD değerlendirip uygun bulur ya da gerekçesiyle iade eder. Genel toplamda yalnızca AFAD değerlendirmesinden geçen veri sayılır; her işlem kim, ne zaman bilgisiyle kayıtlıdır.', g: 'onay' },
 ];
 
 
@@ -36,9 +36,9 @@ const I: Record<string, React.ReactNode> = {
 const Ikon = ({ ad }: { ad: string }) => <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.6" strokeLinecap="round" strokeLinejoin="round" aria-hidden>{I[ad]}</svg>;
 
 const YAYINDA = [
-  ['ilerleme', 'Kümülatif ilerleme motoru', 'Onaylı son değer dönemden döneme taşınır; yüzde, evet/hayır ve faaliyet soruları kendi kuralıyla hesaplanır.'],
+  ['ilerleme', 'Kümülatif ilerleme motoru', 'Değerlendirilen son değer dönemden döneme taşınır; yüzde, evet/hayır ve faaliyet soruları kendi kuralıyla hesaplanır.'],
   ['rol', 'Kurum başına çok kullanıcı', 'Yedi rol: il yöneticisi, il yetkilisi, değerlendirici, üst izleyici, birim yöneticisi, veri girici ve izleyici.'],
-  ['onay', 'Onay ve iade zinciri', 'Birim onayından il onayına; iade edilen veri gerekçesiyle geri döner, genel toplama yalnızca onaylı veri girer.'],
+  ['onay', 'AFAD değerlendirmesi', 'Birim onayından AFAD değerlendirmesine; iade edilen veri gerekçesiyle geri döner, genel toplama yalnızca değerlendirilen veri girer.'],
   ['donem', 'Dönem açma ve kilitleme', 'Dönem kapanınca veri girişi kilitlenir, geçmiş dönemler görüntülenmeye açık kalır.'],
   ['harita', 'İstanbul haritası ve genel toplam', 'İlçe ilçe ilerleme haritada; afet türüne, eyleme ve birime göre genel toplam.'],
   ['kayit', 'Her işlem kayıt altında', 'Kim, neyi, ne zaman değiştirdi; geri alınamaz işlem geçmişi.'],
@@ -73,7 +73,7 @@ function Gorsel({ g }: { g: string }) {
       <span>{d}</span><div><i style={{ width: `${v}%`, animationDelay: `${150 + i * 350}ms` }} /></div><b>%{v}</b>{n && <em>{n}</em>}
     </div>)}
   </div>;
-  return <div className={s.akis}>{['Taslak', 'Gönderildi', 'Birim onaylı', 'İl AFAD onaylı'].map((x, i) => <span key={x} style={{ animationDelay: `${150 + i * 260}ms` }}>{x}</span>)}</div>;
+  return <div className={s.akis}>{['Taslak', 'Gönderildi', 'Birim onayladı', 'AFAD değerlendirdi'].map((x, i) => <span key={x} style={{ animationDelay: `${150 + i * 260}ms` }}>{x}</span>)}</div>;
 }
 
 function Sayac({ hedef, sure = 1400 }: { hedef: number; sure?: number }) {
@@ -146,7 +146,7 @@ export default function AnaSayfa() {
         <div className={s.etiket} key={isik} style={{ left: `${(isikV.x / H.w) * 100}%`, top: `${(isikV.y / H.h) * 100}%` }}>{isikAd} Belediyesi</div>
         <div className={s.yuzen + ' ' + s.y1}><b>Kümülatif</b>ilerleme</div>
         <div className={s.yuzen + ' ' + s.y2}><b>Resmi yazı</b>kaydıyla veri</div>
-        <div className={s.yuzen + ' ' + s.y3}><b>Onay</b>zinciri</div>
+        <div className={s.yuzen + ' ' + s.y3}><b>AFAD</b>değerlendirmesi</div>
       </div>
       <a href="#kapsam" className={s.asagi} aria-label="Aşağı kaydır"><span /></a>
     </section>

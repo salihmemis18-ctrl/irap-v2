@@ -105,5 +105,5 @@ export interface Cevap {
   zaman: number;
 }
 
-export const AFET_TURLERI = ['Deprem', 'Sel ve taşkın', 'Heyelan', 'Orman yangını', 'Tsunami', 'Endüstriyel kaza'];
+export const AFET_TURLERI = ['Deprem', 'Tsunami', 'Sel ve taşkın', 'Heyelan', 'Orman yangını', 'Endüstriyel kaza', 'KBRN', 'Meteorolojik afetler', 'Kuraklık', 'Salgın hastalıklar'];
 export const BIRIMLER_LISTESI = ['mahalle', 'alan', 'okul', 'yapı', 'bina', 'büro', 'km', 'm²', 'kişi', 'adet', 'tesis', 'nokta', 'levha', 'kamera', 'hane', 'sistem'];

@@ -20,7 +20,7 @@ export default function manifest(): MetadataRoute.Manifest {
     ],
     shortcuts: [
       { name: 'Eylemler', url: '/il/eylemler', icons: [{ src: '/icons/icon-192.png', sizes: '192x192' }] },
-      { name: 'Onay', url: '/il/onay', icons: [{ src: '/icons/icon-192.png', sizes: '192x192' }] },
+      { name: 'Değerlendirme', url: '/il/degerlendirme', icons: [{ src: '/icons/icon-192.png', sizes: '192x192' }] },
       { name: 'Genel Toplam', url: '/il/genel-toplam', icons: [{ src: '/icons/icon-192.png', sizes: '192x192' }] },
     ],
   };

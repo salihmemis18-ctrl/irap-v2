@@ -53,9 +53,9 @@ export default function IlAnaSayfa() {
     <div className="sayfa">
       <section className="izgara k4">
         <div className="kart kpi"><div className="et">Yayında eylem</div><div className="sy">{hesap.yayinda.length}</div><div className="al">{eylemler.length - hesap.yayinda.length} taslak</div></div>
-        <div className="kart kpi"><div className="et">Referansa göre ilerleme</div><div className="sy">{yuzdeYaz(hesap.genel)}</div><div className="al">İl geneli · onaylı veriler</div></div>
+        <div className="kart kpi"><div className="et">Referansa göre ilerleme</div><div className="sy">{yuzdeYaz(hesap.genel)}</div><div className="al">İl geneli · değerlendirilen veriler</div></div>
         <div className="kart kpi"><div className="et">Veri gönderen</div><div className="sy">{hesap.gonderen}<span className="ikincil" style={{ fontSize: 16 }}> / {hesap.atanan}</span></div><Cubuk oran={hesap.atanan ? hesap.gonderen / hesap.atanan : 0} /></div>
-        <Link href="/il/onay" className="kart kpi" style={{ color: 'inherit', background: hesap.bekleyen ? '#FFF8EC' : '#fff' }}><div className="et" style={{ color: hesap.bekleyen ? 'var(--amber)' : undefined }}>Onay bekleyen</div><div className="sy" style={{ color: hesap.bekleyen ? 'var(--amber)' : undefined }}>{hesap.bekleyen}</div><div className="al">İncelemek için tıklayın</div></Link>
+        <Link href="/il/degerlendirme" className="kart kpi" style={{ color: 'inherit', background: hesap.bekleyen ? '#FFF8EC' : '#fff' }}><div className="et" style={{ color: hesap.bekleyen ? 'var(--amber)' : undefined }}>Değerlendirme bekleyen</div><div className="sy" style={{ color: hesap.bekleyen ? 'var(--amber)' : undefined }}>{hesap.bekleyen}</div><div className="al">İncelemek için tıklayın</div></Link>
       </section>
       <div style={{ display: 'flex', flexWrap: 'wrap', gap: 16, alignItems: 'stretch' }}>
         <section className="kart" style={{ flex: '1.25 1 540px', minWidth: 0 }}>
@@ -69,7 +69,7 @@ export default function IlAnaSayfa() {
               {!hesap.afet.length && <tr><td colSpan={4} className="bos">Yayında eylem yok.</td></tr>}</tbody></table>
         </section>
       </div>
-      <section className="kart"><div className="kart-bas"><h2 className="h2">İlçe bazlı ilerleme · {ilce.length} ilçe</h2><span className="kucuk ikincil">Kırmızı kesik: atanmış eylemi var, onaylı verisi yok</span></div><Kutucuklar birimler={ilce} oran={hesap.birimOran} /></section>
+      <section className="kart"><div className="kart-bas"><h2 className="h2">İlçe bazlı ilerleme · {ilce.length} ilçe</h2><span className="kucuk ikincil">Kırmızı kesik: atanmış eylemi var, değerlendirilmiş verisi yok</span></div><Kutucuklar birimler={ilce} oran={hesap.birimOran} /></section>
       <section className="kart"><div className="kart-bas"><h2 className="h2">Kurum bazlı ilerleme · {kurum.length} kurum</h2></div><Kutucuklar birimler={kurum} oran={hesap.birimOran} /></section>
     </div>
   </>;

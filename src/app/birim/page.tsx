@@ -29,8 +29,8 @@ export default function BirimAnaSayfa() {
       {!aktifDonem && <div className="not">Şu an açık dönem yok. Verilerinizi görüntüleyebilirsiniz; yeni dönem açılınca giriş yapılabilir.</div>}
       <section className="izgara k4">
         <div className="kart kpi"><div className="et">Veri girişi</div><div className="sy">{buDonem.filter(c => c.durum !== 'taslak').length}<span className="ikincil" style={{ fontSize: 16 }}> / {aktif.length} aktif eylem</span></div><Cubuk oran={aktif.length ? buDonem.filter(c => c.durum !== 'taslak').length / aktif.length : 0} /></div>
-        <div className="kart kpi"><div className="et">İl AFAD onayı</div><div className="sy">{buDonem.filter(c => c.durum === 'onayli').length}</div><div className="al">{buDonem.filter(c => c.durum === 'iade').length ? <b style={{ color: 'var(--kirmizi)' }}>{buDonem.filter(c => c.durum === 'iade').length} kayıt iade edildi</b> : 'İade yok'}</div></div>
-        <div className="kart kpi"><div className="et">Referansa göre ilerleme</div><div className="sy">{yuzdeYaz(genel)}</div><div className="al">Onaylı verilerle</div></div>
+        <div className="kart kpi"><div className="et">AFAD değerlendirmesi</div><div className="sy">{buDonem.filter(c => c.durum === 'onayli').length}</div><div className="al">{buDonem.filter(c => c.durum === 'iade').length ? <b style={{ color: 'var(--kirmizi)' }}>{buDonem.filter(c => c.durum === 'iade').length} kayıt iade edildi</b> : 'İade yok'}</div></div>
+        <div className="kart kpi"><div className="et">Referansa göre ilerleme</div><div className="sy">{yuzdeYaz(genel)}</div><div className="al">Değerlendirilen verilerle</div></div>
         <div className="kart kpi"><div className="et">Kapanış</div><div className="sy" style={{ color: kalan !== null && kalan <= 7 ? 'var(--amber)' : undefined }}>{aktifDonem && kalan !== null ? (kalan >= 0 ? `${kalan} gün` : 'Süre doldu') : '—'}</div><div className="al">{d ? tarihYaz(d.son) : ''}</div></div>
       </section>
       <section className="kart">
@@ -49,7 +49,7 @@ export default function BirimAnaSayfa() {
             </tr>; })}
             {!satirlar.length && <tr><td colSpan={5} className="bos">Size atanmış eylem yok.</td></tr>}</tbody>
         </table></div>
-        <div className="kart-ic kucuk ikincil" style={{ borderTop: '1px solid var(--cizgi-acik)', lineHeight: 1.6 }}>Dönem açıkken girdiğiniz veriyi düzenleyebilir ya da silebilirsiniz. Gönderdikten sonra “Geri çek” ile düzenlemeye dönebilirsiniz. İl AFAD onayından sonra kayıt kilitlenir. Dönem kapanınca veriler görüntülenebilir ama değiştirilemez.</div>
+        <div className="kart-ic kucuk ikincil" style={{ borderTop: '1px solid var(--cizgi-acik)', lineHeight: 1.6 }}>Dönem açıkken girdiğiniz veriyi düzenleyebilir ya da silebilirsiniz. Gönderdikten sonra “Geri çek” ile düzenlemeye dönebilirsiniz. AFAD değerlendirmesinden sonra kayıt kilitlenir. Dönem kapanınca veriler görüntülenebilir ama değiştirilemez.</div>
       </section>
     </div>
   </>;

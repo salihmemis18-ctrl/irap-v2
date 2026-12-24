@@ -66,7 +66,7 @@ export default function EylemDetay({ kod }: { kod: string }) {
           <div className="satir" style={{ justifyContent: 'space-between' }}><h2 className="h2">Referans sayı</h2>{yazar && <button className="btn cizgi kucuk" onClick={() => setPen({ t: 'ref' })}>{e.referans ? 'Düzenle' : 'Tanımla'}</button>}</div>
           {e.referans ? <><b className="kes" style={{ display: 'block', fontSize: 15, marginTop: 10 }} title={e.referans.metin}>{e.referans.metin}</b>
             <div className="satir" style={{ marginTop: 8 }}><span className="rozet r-mavi">Birim: {e.referans.birim}</span>{veriVar && <span className="kucuk ikincil">Veri girildiği için birim kilitli</span>}</div>
-            <p className="kucuk ikincil" style={{ margin: '8px 0 0', lineHeight: 1.5 }}>Her birim kendi referansını plan başında girer, İl AFAD onaylar. Referans dönemler boyunca taşınır; değişiklik gerekçe ister.</p></>
+            <p className="kucuk ikincil" style={{ margin: '8px 0 0', lineHeight: 1.5 }}>Her birim kendi referansını plan başında girer, İl AFAD değerlendirir. Referans dönemler boyunca taşınır; değişiklik gerekçe ister.</p></>
             : <p className="ikincil" style={{ marginTop: 10 }}>Referans gerekmiyorsa (ör. eğitim eylemleri) boş bırakın; sorular “Sayı” ya da “Evet / Hayır” olur.</p>}
         </section>
       </div>

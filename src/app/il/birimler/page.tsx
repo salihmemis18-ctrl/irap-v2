@@ -53,7 +53,7 @@ export default function Birimler() {
             <td><Link href={`/il/birimler/${s.b.id}`} style={{ fontWeight: 600, color: 'var(--metin)' }}>{s.b.ad}</Link></td>
             <td>{s.kullanici} {!s.yonetici && <span className="rozet r-kirmizi">Yönetici yok</span>}</td>
             <td>{s.eylem}</td>
-            <td className="kucuk">{s.eylem ? <>{s.gonderilen} gönderildi · <b>{s.onayli} onaylı</b></> : '—'}</td>
+            <td className="kucuk">{s.eylem ? <>{s.gonderilen} gönderildi · <b>{s.onayli} değerlendirildi</b></> : '—'}</td>
             <td>{s.oran !== null ? <div className="satir" style={{ flexWrap: 'nowrap' }}><div style={{ flex: 1 }}><Cubuk oran={s.oran} /></div><b className="kucuk" style={{ width: 38, textAlign: 'right' }}>{yuzdeYaz(s.oran)}</b></div> : <span className="kucuk ikincil">—</span>}</td>
             <td style={{ textAlign: 'right', whiteSpace: 'nowrap' }}>{yazar && s.b.tur === 'kurum' && <><button className="btn kucuk" onClick={() => setPen({ t: 'duzenle', b: s.b })}>Düzenle</button>{' '}<button className="btn sil kucuk" onClick={() => setPen({ t: 'kaldir', b: s.b })}>Kaldır</button>{' '}</>}<Link className="btn cizgi kucuk" href={`/il/birimler/${s.b.id}`}>Aç</Link></td>
           </tr>)}{!gor.length && <tr><td colSpan={6} className="bos">Bu ölçütlere uyan kayıt yok.</td></tr>}</tbody>

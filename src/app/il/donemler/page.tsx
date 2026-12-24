@@ -33,7 +33,7 @@ export default function Donemler() {
         <div className="kart-bas"><div className="satir"><span className="rozet r-yesil">Açık · veri girişi sürüyor</span><h2 style={{ margin: 0, fontSize: 19 }}>{d.ad}</h2></div>
           {yonetici && <div className="satir"><button className="btn cizgi" onClick={() => setPen('uzat')}>Süreyi uzat</button><button className="btn tehlike" onClick={() => setPen('kilit')}>Dönemi kapat ve kilitle</button></div>}</div>
         <div className="kart-ic izgara" style={{ gridTemplateColumns: 'repeat(5, minmax(0,1fr))' }}>
-          {[['Başladı', tarihYaz(d.baslangic)], ['Son gün', tarihYaz(d.son)], ['Kalan', kalanGun(d.son, simdi) >= 0 ? `${kalanGun(d.son, simdi)} gün` : 'Süre doldu'], ['Onay bekleyen', String(bekleyen)], ['Onaylı / aktif atama', `${c.filter(x => x.durum === 'onayli').length} / ${aktifAtama}`]].map(([a, b]) =>
+          {[['Başladı', tarihYaz(d.baslangic)], ['Son gün', tarihYaz(d.son)], ['Kalan', kalanGun(d.son, simdi) >= 0 ? `${kalanGun(d.son, simdi)} gün` : 'Süre doldu'], ['Değerlendirme bekleyen', String(bekleyen)], ['Onaylı / aktif atama', `${c.filter(x => x.durum === 'onayli').length} / ${aktifAtama}`]].map(([a, b]) =>
             <div key={a}><div className="kucuk ikincil">{a}</div><b style={{ fontSize: 16 }}>{b}</b></div>)}
         </div>
       </section> : <div className="not">Şu an açık dönem yok. Veri girişi kapalı; birimler yalnız görüntüleyebilir.</div>}
@@ -47,8 +47,8 @@ export default function Donemler() {
 
       <section className="izgara k3">
         <div className="kart kart-ic" style={{ borderTop: '3px solid var(--yesil)' }}><b className="kucuk" style={{ color: '#1E6B47', letterSpacing: '.04em' }}>DÖNEM AÇIKKEN</b><p className="kucuk" style={{ lineHeight: 1.6, marginBottom: 0 }}>Birimler veri girer, düzenler, siler ve gönderir. Aynı anda yalnız bir dönem açık olabilir.</p></div>
-        <div className="kart kart-ic" style={{ borderTop: '3px solid var(--ikincil)' }}><b className="kucuk" style={{ letterSpacing: '.04em' }}>KİLİTLENİNCE</b><p className="kucuk" style={{ lineHeight: 1.6, marginBottom: 0 }}>Değerler değiştirilemez, raporları kalıcıdır. Onaylanmamış kayıtlar genel toplama girmez.</p></div>
-        <div className="kart kart-ic" style={{ borderTop: '3px solid var(--mavi)' }}><b className="kucuk" style={{ color: '#0B4F94', letterSpacing: '.04em' }}>YENİ DÖNEM</b><p className="kucuk" style={{ lineHeight: 1.6, marginBottom: 0 }}>Durum soruları önceki onaylı değerle dolu açılır; ilerleme sıfırlanmaz. Faaliyet soruları boş açılır ve dönemler toplanır.</p></div>
+        <div className="kart kart-ic" style={{ borderTop: '3px solid var(--ikincil)' }}><b className="kucuk" style={{ letterSpacing: '.04em' }}>KİLİTLENİNCE</b><p className="kucuk" style={{ lineHeight: 1.6, marginBottom: 0 }}>Değerler değiştirilemez, raporları kalıcıdır. AFAD değerlendirmesinden geçmemiş kayıtlar genel toplama girmez.</p></div>
+        <div className="kart kart-ic" style={{ borderTop: '3px solid var(--mavi)' }}><b className="kucuk" style={{ color: '#0B4F94', letterSpacing: '.04em' }}>YENİ DÖNEM</b><p className="kucuk" style={{ lineHeight: 1.6, marginBottom: 0 }}>Durum soruları önceki değerlendirilmiş değerle dolu açılır; ilerleme sıfırlanmaz. Faaliyet soruları boş açılır ve dönemler toplanır.</p></div>
       </section>
     </div>
 
@@ -65,7 +65,7 @@ function YeniDonem({ donemler, onKapat, kaydet }: { donemler: Donem[]; onKapat: 
   const [v, setV] = useState({ yil, no: yilDonem + 1, baslangic: bugunIso(), son: '' });
   const bildir = useBildirim();
   const id = `${v.yil}-${v.no}`;
-  return <Pencere baslik="Yeni dönem aç" onKapat={onKapat} not="Önceki dönemin onaylı değerleri başlangıç olarak kullanılır."
+  return <Pencere baslik="Yeni dönem aç" onKapat={onKapat} not="Önceki dönemin değerlendirilmiş değerleri başlangıç olarak kullanılır."
     alt={<><button className="btn" onClick={onKapat}>Vazgeç</button><button className="btn ana" onClick={() => {
       if (!v.son || v.son <= v.baslangic) return bildir('Son gün başlangıçtan sonra olmalı.', true);
       if (donemler.some(x => x.id === id)) return bildir(`${id} zaten var.`, true);
@@ -95,7 +95,7 @@ function Kilit({ d, bekleyen, onKapat, kaydet }: { d: Donem; bekleyen: number; o
     alt={<><button className="btn" onClick={onKapat}>Vazgeç</button><button className="btn tehlike" onClick={() => o.trim().toLocaleUpperCase('tr') === 'KİLİTLE' ? kaydet() : bildir('Onay için KİLİTLE yazın.', true)}>Kapat ve kilitle</button></>}>
     <div className="tam" style={{ lineHeight: 1.6 }}><ul style={{ margin: 0, paddingLeft: 18 }}>
       <li>Birimler bu dönemin verisini değiştiremez, yalnız görüntüler.</li>
-      <li>{bekleyen ? <b>{bekleyen} kayıt onay bekliyor; onaylanmadıkça genel toplama girmez.</b> : 'Onay bekleyen kayıt yok.'}</li>
+      <li>{bekleyen ? <b>{bekleyen} kayıt AFAD değerlendirmesi bekliyor; değerlendirilmedikçe genel toplama girmez.</b> : 'Değerlendirme bekleyen kayıt yok.'}</li>
       <li>Kilit kayda geçer; dönem raporları bundan sonra değişmez.</li></ul></div>
     <Alan et="Onaylamak için KİLİTLE yazın" tam><input className="girdi" value={o} onChange={e => setO(e.target.value)} placeholder="KİLİTLE" /></Alan>
   </Pencere>;

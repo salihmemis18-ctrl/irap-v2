@@ -87,7 +87,7 @@ function Form({ e, atama, d, cevapId, mevcut, onceki, oncekiRef, sorular }: { e:
     <AltBar baslik={<><Link href="/birim">Eylemlerim</Link><span className="ikincil">›</span>{kod}</>} alt={d?.ad} sag={<CevapRozet d={durum} />} />
     <div className="sayfa">
       {durum === 'iade' && <div className="not kirmizi"><b>İl AFAD iade etti.</b> {(mevcut as Cevap & { ilNotu?: string })?.ilNotu ?? ''} Düzeltip yeniden gönderin.</div>}
-      {durum === 'onayli' && <div className="not yesil"><b>İl AFAD onayladı.</b> Kayıt kilitli; değişiklik gerekirse İl AFAD ile görüşün.</div>}
+      {durum === 'onayli' && <div className="not yesil"><b>AFAD değerlendirmesinden geçti.</b> Kayıt kilitli; değişiklik gerekirse İl AFAD ile görüşün.</div>}
       {!acik && <div className="not">{atama.durum !== 'aktif' ? 'Bu eylem sizin için kapatıldı; son değerler korunuyor.' : 'Açık dönem yok; yalnız görüntüleyebilirsiniz.'}</div>}
 
       <section className="kart kart-ic">
@@ -133,13 +133,13 @@ function Form({ e, atama, d, cevapId, mevcut, onceki, oncekiRef, sorular }: { e:
             {duzenlenir && <button className="btn" disabled={mesgul} onClick={() => yaz('taslak', 'Taslak kaydedildi')}>Taslak kaydet</button>}
             {duzenlenir && <button className="btn ana" disabled={mesgul} onClick={gonder}>Gönder</button>}
             {acik && veriGirici && durum === 'gonderildi' && <button className="btn" disabled={mesgul} onClick={() => yaz('taslak', 'Geri çekildi')}>Geri çek ve düzenle</button>}
-            {acik && yonetici && durum === 'gonderildi' && <button className="btn ana" disabled={mesgul} onClick={() => yaz('birim_onayli', 'Birim adına onaylandı')}>Onayla ve İl AFAD’a ilet</button>}
+            {acik && yonetici && durum === 'gonderildi' && <button className="btn ana" disabled={mesgul} onClick={() => yaz('birim_onayli', 'Birim adına onaylandı')}>Onayla ve AFAD değerlendirmesine glet</button>}
             {acik && yonetici && durum === 'birim_onayli' && <button className="btn" disabled={mesgul} onClick={() => yaz('taslak', 'Onay geri alındı')}>Onayı geri al</button>}
           </span>
         </div>
       </section>
     </div>
-    {sil && <Onay baslik="Kaydı sil" tehlike ok="Sil" onKapat={() => setSil(false)} metin="Bu dönem için girdiğiniz değerler silinecek. Önceki dönemlerin onaylı değerleri etkilenmez."
+    {sil && <Onay baslik="Kaydı sil" tehlike ok="Sil" onKapat={() => setSil(false)} metin="Bu dönem için girdiğiniz değerler silinecek. Önceki dönemlerin değerlendirilmiş değerleri etkilenmez."
       onOk={async () => { await deleteDoc(doc(db, 'cevaplar', cevapId)); await gecmiseYaz('Veri silindi', { kod }, b); bildir('Kayıt silindi.'); router.push('/birim'); }} />}
   </>;
 }

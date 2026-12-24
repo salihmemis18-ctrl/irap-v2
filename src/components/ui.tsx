@@ -38,7 +38,7 @@ export function Onay({ baslik, metin, ok, tehlike, onOk, onKapat }: { baslik: st
 /* ---- Küçük parçalar ---- */
 export const Cubuk = ({ oran }: { oran: number | null }) => <div className={'cubuk' + ((oran ?? 0) >= 1 ? ' tam' : '')}><i style={{ width: `${Math.round((oran ?? 0) * 100)}%` }} /></div>;
 
-const CD: Record<CevapDurum, [string, string]> = { taslak: ['Taslak', 'r-gri'], gonderildi: ['Gönderildi', 'r-mavi'], birim_onayli: ['Birim onayladı', 'r-mavi'], onayli: ['Onaylandı', 'r-yesil'], iade: ['İade edildi', 'r-kirmizi'] };
+const CD: Record<CevapDurum, [string, string]> = { taslak: ['Taslak', 'r-gri'], gonderildi: ['Gönderildi', 'r-mavi'], birim_onayli: ['Birim onayladı', 'r-mavi'], onayli: ['Değerlendirildi', 'r-yesil'], iade: ['İade edildi', 'r-kirmizi'] };
 export const CevapRozet = ({ d }: { d: CevapDurum | null }) => d ? <span className={'rozet ' + CD[d][1]}>{CD[d][0]}</span> : <span className="rozet r-amber">Girilmedi</span>;
 const AD: Record<AtamaDurum, [string, string]> = { aktif: ['Aktif', 'r-mavi'], kapali: ['Kapalı · tamamlandı', 'r-yesil'], kapsam_disi: ['Kapsam dışı', 'r-gri'] };
 export const AtamaRozet = ({ d }: { d: AtamaDurum }) => <span className={'rozet ' + AD[d][1]}>{AD[d][0]}</span>;

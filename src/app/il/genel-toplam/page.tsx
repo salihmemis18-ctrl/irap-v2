@@ -31,7 +31,7 @@ export default function GenelToplam() {
   const genelOnceki = onceki ? ilGenelOrani(liste.map(x => x.t.eylem), atamalar, cevaplar, donemler, onceki.id) : null;
   const oranli = liste.filter(x => x.t.oran !== null);
   return <>
-    <AltBar baslik="Genel Toplam" alt="Yalnız İl AFAD onaylı veriler" sag={<div className="alan" style={{ width: 200 }}><select value={donemId} onChange={e => setD(e.target.value)}>{[...donemler].sort((a, b) => b.sira - a.sira).map(x => <option key={x.id} value={x.id}>{x.ad}{x.durum === 'kilitli' ? ' · kilitli' : ''}</option>)}</select></div>} />
+    <AltBar baslik="Genel Toplam" alt="Yalnız AFAD değerlendirmesinden geçen veriler" sag={<div className="alan" style={{ width: 200 }}><select value={donemId} onChange={e => setD(e.target.value)}>{[...donemler].sort((a, b) => b.sira - a.sira).map(x => <option key={x.id} value={x.id}>{x.ad}{x.durum === 'kilitli' ? ' · kilitli' : ''}</option>)}</select></div>} />
     <div className="sayfa">
       <section className="izgara k4">
         <div className="kart kpi"><div className="et">İl geneli ilerleme</div><div className="sy">{yuzdeYaz(genel)}</div><div className="al">Eylem oranlarının ortalaması · <Fark p={fark(genel, genelOnceki)} /></div></div>
@@ -57,7 +57,7 @@ export default function GenelToplam() {
             {!liste.length && <tr><td colSpan={7} className="bos">Bu ölçütlere uyan yayında eylem yok.</td></tr>}</tbody>
         </table></div>
         <div className="kart-ic kucuk ikincil" style={{ borderTop: '1px solid var(--cizgi-acik)', lineHeight: 1.6 }}>
-          <b>Hesap:</b> İl geneli, eyleme atanmış her ilçe/kurumun oranının ortalamasıdır; her birim eşit sayılır. Toplam oran Σdeğer ÷ Σreferans olarak ayrıca verilir. Değerler kümülatiftir: girilmeyen dönemde son onaylı değer taşınır. Kapalı ve kapsam dışı atamalar hesaba katılmaz; aktif olup hiç veri girmeyen birim %0 sayılır.</div>
+          <b>Hesap:</b> İl geneli, eyleme atanmış her ilçe/kurumun oranının ortalamasıdır; her birim eşit sayılır. Toplam oran Σdeğer ÷ Σreferans olarak ayrıca verilir. Değerler kümülatiftir: girilmeyen dönemde son değerlendirilmiş değer taşınır. Kapalı ve kapsam dışı atamalar hesaba katılmaz; aktif olup hiç veri girmeyen birim %0 sayılır.</div>
       </section>
     </div>
   </>;

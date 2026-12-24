@@ -32,7 +32,7 @@ export default function BirimDetay({ id }: { id: string }) {
       <section className="izgara k4">
         <div className="kart kpi"><div className="et">Referansa göre ilerleme</div><div className="sy">{yuzdeYaz(oran)}</div><div className="al">{d?.ad}</div></div>
         <div className="kart kpi"><div className="et">Aktif eylem</div><div className="sy">{at.filter(x => x.a.durum === 'aktif').length}</div></div>
-        <div className="kart kpi"><div className="et">Onaylı veri</div><div className="sy">{cevaplar.filter(c => c.birimId === id && c.donemId === d?.id && c.durum === 'onayli').length}</div></div>
+        <div className="kart kpi"><div className="et">Değerlendirilen veri</div><div className="sy">{cevaplar.filter(c => c.birimId === id && c.donemId === d?.id && c.durum === 'onayli').length}</div></div>
         <div className="kart kpi"><div className="et">Aktif kullanıcı</div><div className="sy">{kul.veri.filter(k => k.aktif).length}</div></div>
       </section>
       <section className="kart"><div className="kart-bas"><h2 className="h2">Kullanıcılar</h2><span className="kucuk ikincil">Yönetici yalnız İl AFAD tarafından tanımlanır</span></div>
