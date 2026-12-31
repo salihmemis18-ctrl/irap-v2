@@ -43,14 +43,14 @@ const YAYINDA = [
   ['harita', 'İstanbul haritası ve genel toplam', 'İlçe ilçe ilerleme haritada; afet türüne, eyleme ve birime göre genel toplam.'],
   ['kayit', 'Her işlem kayıt altında', 'Kim, neyi, ne zaman değiştirdi; geri alınamaz işlem geçmişi.'],
   ['cihaz', 'Bilgisayara ve telefona yüklenir', 'Uygulama gibi kurulur, bağlantı koptuğunda girilen veri kaybolmaz.'],
+  ['toplu', 'Toplu eylem yükleme', 'Eylem listesi Excel’den kopyala-yapıştırla tek seferde aktarılır; her satır önizlenir, hatalar satır numarasıyla gösterilir.'],
+  ['rapor', 'Tek tıkla rapor', 'Dönem durum raporu Excel olarak indirilir ya da A4 düzeninde yazdırılıp PDF’e çevrilir.'],
+  ['karsilastir', 'İlçe ve kurum karşılaştırma', 'Dört birim yan yana; afet türü ve eylem bazında ilerleme, tüm birimlerin sıralaması.'],
+  ['duyuru', 'AFAD İstanbul Bilgilendiriyor', 'Duyurular ve rehber notları hedefe göre ilçe ve kurumların ana sayfasında.'],
 ];
 const GELIYOR = [
   ['eposta', 'E-posta hatırlatmaları', 'Dönem sonu yaklaşırken veri girmeyen ya da iadesi bekleyen birimlere kurumsal e-posta.'],
   ['yz', 'Yapay zekâ dönem yorumu', 'Toplu verilerden dönem değerlendirmesi ve tutarsızlık uyarısı; kişisel veri kullanılmaz.'],
-  ['rapor', 'Tek tıkla rapor', 'Dönem durum raporu PDF, Word ve Excel olarak; makam sunumuna hazır.'],
-  ['karsilastir', 'İlçe karşılaştırma', 'Benzer ilçeleri eylem ve afet türü bazında yan yana görme.'],
-  ['duyuru', 'AFAD İstanbul Bilgilendiriyor', 'Duyurular ve kılavuza dayalı rehber notları tüm birimlerin ana sayfasında.'],
-  ['toplu', 'Toplu eylem yükleme', '2027 eylem listesinin tablodan tek seferde sisteme aktarılması.'],
 ];
 
 function Gorsel({ g }: { g: string }) {

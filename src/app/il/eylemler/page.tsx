@@ -5,6 +5,7 @@ import { useRouter } from 'next/navigation';
 import { AltBar, SEKME_EYLEM, useTanimlar } from '@/components/kabuk';
 import { Cubuk, Yukleniyor } from '@/components/ui';
 import { YeniEylem } from '@/components/yeni-eylem';
+import { TopluYukleme } from '@/components/toplu-yukleme';
 import { useIlVeri } from '@/lib/il-veri';
 import { anaSoru, eylemHazirMi, eylemToplami, yuzdeYaz } from '@/lib/motor';
 import { AFET_TURLERI } from '@/lib/tipler';
@@ -12,7 +13,7 @@ import { AFET_TURLERI } from '@/lib/tipler';
 export default function Eylemler() {
   const { eylemler, birimler, birimAd, aktifDonem, sonDonem, donemler } = useTanimlar();
   const { atamalar, cevaplar, yukleniyor } = useIlVeri();
-  const [q, setQ] = useState(''); const [afet, setAfet] = useState(''); const [tur, setTur] = useState(''); const [yeni, setYeni] = useState(false);
+  const [q, setQ] = useState(''); const [afet, setAfet] = useState(''); const [tur, setTur] = useState(''); const [yeni, setYeni] = useState(false); const [toplu, setToplu] = useState(false);
   const router = useRouter();
   const donem = aktifDonem ?? sonDonem;
 
@@ -27,7 +28,7 @@ export default function Eylemler() {
   if (yukleniyor) return <Yukleniyor />;
 
   return <>
-    <AltBar baslik="Eylemler" sekmeler={SEKME_EYLEM} sag={<button className="btn ana" onClick={() => setYeni(true)}>+ Yeni eylem</button>} />
+    <AltBar baslik="Eylemler" sekmeler={SEKME_EYLEM} sag={<><button className="btn" onClick={() => setToplu(true)}>Toplu yükle</button><button className="btn ana" onClick={() => setYeni(true)}>+ Yeni eylem</button></>} />
     <div className="sayfa">
       <section className="kart kart-ic" style={{ display: 'grid', gridTemplateColumns: 'minmax(0,2fr) 1fr 1fr', gap: 12 }}>
         <div className="alan"><label>Eylem adı / kodu</label><input className="girdi" value={q} onChange={e => setQ(e.target.value)} placeholder="Ör. İLÇ-04 ya da irtibat bürosu" /></div>
@@ -55,6 +56,7 @@ export default function Eylemler() {
         </table></div>
       </section>
     </div>
+    {toplu && <TopluYukleme birimler={birimler} eylemler={eylemler} onKapat={() => setToplu(false)} />}
     {yeni && <YeniEylem birimler={birimler} kodlar={eylemler.map(e => e.kod)} onKapat={() => setYeni(false)} onOlustu={k => { setYeni(false); router.push(`/il/eylemler/${encodeURIComponent(k)}`); }} />}
   </>;
 }

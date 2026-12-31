@@ -28,8 +28,8 @@ function TanimSaglayici({ children }: { children: ReactNode }) {
 
 export const SEKME_EYLEM: [string, string][] = [['/il/eylemler', 'Eylem Listesi'], ['/il/donemler', 'Dönemler']];
 
-const IL_NAV = [['/il', 'Ana Sayfa'], ['/il/eylemler', 'Eylemler'], ['/il/degerlendirme', 'Değerlendirme'], ['/il/genel-toplam', 'Genel Toplam'], ['/il/birimler', 'Paydaşlar'], ['/il/donemler', 'Dönemler'], ['/il/ekip', 'İl Ekibi']];
-const BIRIM_NAV = [['/birim', 'Ana Sayfa'], ['/birim/kullanicilar', 'Kullanıcılar']];
+const IL_NAV = [['/il', 'Ana Sayfa'], ['/il/eylemler', 'Eylemler'], ['/il/degerlendirme', 'Değerlendirme'], ['/il/genel-toplam', 'Genel Toplam'], ['/il/raporlar', 'Raporlar'], ['/il/birimler', 'Paydaşlar'], ['/il/bilgilendirme', 'Bilgilendirme'], ['/il/ekip', 'İl Ekibi']];
+const BIRIM_NAV = [['/birim', 'Ana Sayfa'], ['/birim/bilgilendirme', 'Bilgilendirme'], ['/birim/kullanicilar', 'Kullanıcılar']];
 
 function UstBar({ il }: { il: boolean }) {
   const { profil, cikis } = useOturum();

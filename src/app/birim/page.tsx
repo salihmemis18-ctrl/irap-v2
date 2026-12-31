@@ -5,11 +5,13 @@ import { CevapRozet, Cubuk, Yukleniyor } from '@/components/ui';
 import { useBirimVeri } from '@/lib/il-veri';
 import { birimDurumu, eylemHazirMi, oranliEylemMi, yuzdeYaz } from '@/lib/motor';
 import { useOturum } from '@/lib/oturum';
-import { kalanGun, tarihYaz, useSimdi } from '@/lib/veri';
+import { kalanGun, tarihYaz, useKoleksiyon, useSimdi } from '@/lib/veri';
+import { DuyuruKarti, birimDuyurulari, type Duyuru } from '@/components/duyurular';
 
 export default function BirimAnaSayfa() {
   const { profil } = useOturum();
-  const { eylemler, donemler, aktifDonem, sonDonem, birimAd } = useTanimlar();
+  const { eylemler, donemler, aktifDonem, sonDonem, birimAd, birimler } = useTanimlar();
+  const duyuruV = useKoleksiyon<Duyuru>('duyurular', []);
   const { atamalar, cevaplar, yukleniyor } = useBirimVeri(profil?.birimId);
   const simdi = useSimdi();
   if (yukleniyor || !profil?.birimId) return <Yukleniyor />;
@@ -21,12 +23,17 @@ export default function BirimAnaSayfa() {
   const buDonem = cevaplar.filter(c => c.donemId === d?.id);
   const kalan = d ? kalanGun(d.son, simdi) : null;
   const oranlar = d ? aktif.filter(x => oranliEylemMi(x.e!)).map(x => birimDurumu(x.e!, b, cevaplar, donemler, d.id).oran ?? 0) : [];
+  const duyurular = birimDuyurulari(duyuruV.veri, birimler.find(x => x.id === b)?.tur, new Date(simdi).toISOString().slice(0, 10));
   const genel = oranlar.length ? oranlar.reduce((p, q) => p + q, 0) / oranlar.length : null;
 
   return <>
     <AltBar baslik="Ana Sayfa" alt={birimAd(b)} />
     <div className="sayfa">
       {!aktifDonem && <div className="not">Şu an açık dönem yok. Verilerinizi görüntüleyebilirsiniz; yeni dönem açılınca giriş yapılabilir.</div>}
+      {duyurular.length > 0 && <section className="kart bilgi-kutu">
+        <div className="kart-bas"><h2 className="h2">AFAD İstanbul Bilgilendiriyor</h2>{duyurular.length > 2 && <Link href="/birim/bilgilendirme" className="kucuk" style={{ color: 'var(--mavi)' }}>Tümü ({duyurular.length}) →</Link>}</div>
+        <div className="duyuru-izgara kart-ic">{duyurular.slice(0, 2).map(d => <DuyuruKarti key={d.id} d={d} />)}</div>
+      </section>}
       <section className="izgara k4">
         <div className="kart kpi"><div className="et">Veri girişi</div><div className="sy">{buDonem.filter(c => c.durum !== 'taslak').length}<span className="ikincil" style={{ fontSize: 16 }}> / {aktif.length} aktif eylem</span></div><Cubuk oran={aktif.length ? buDonem.filter(c => c.durum !== 'taslak').length / aktif.length : 0} /></div>
         <div className="kart kpi"><div className="et">AFAD değerlendirmesi</div><div className="sy">{buDonem.filter(c => c.durum === 'onayli').length}</div><div className="al">{buDonem.filter(c => c.durum === 'iade').length ? <b style={{ color: 'var(--kirmizi)' }}>{buDonem.filter(c => c.durum === 'iade').length} kayıt iade edildi</b> : 'İade yok'}</div></div>
